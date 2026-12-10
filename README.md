@@ -13,6 +13,7 @@ Then open http://localhost:3000. (Needs Node 18+, no packages to install.) You c
 ## Games
 
 - **Donut Factory** – a donut shop. Fry a donut, then as it rolls down the conveyor belt pick its icing, topping and filling at each station. Copy the customer's order exactly and tap them to serve it. Hit each night's coin goal to light the next menorah candle, all 8 nights. Faster service = bigger tips; a streak of correct orders adds a bonus.
+- **Maccabee Run** – an endless runner: run from the Yevanim, switch lanes, jump fallen columns and charging elephants, slide under banners, and collect gelt and sufganiyos.
 - **Latke Catch** – slide the pan to catch falling latkes. Golden = 3 pts, burnt = lose a life, combos multiply your score.
 - **Gelt Tower** – drop sliding gold coins onto a stack. Overhang falls off; 3 perfect drops grow the coin back.
 - **Menorah Memory** – watch the candles light up, then repeat the order. One more each round.
