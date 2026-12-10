@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Donut Factory: a Chanukah donut-shop game. Donuts ride a conveyor belt past icing, toppings and filling; copy each order and serve it. Eight nights and a menorah that lights as you go.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Unbounded:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Look: a cute, polished cartoon bakery. Striped awning, sky-blue wallpaper, chunky plum outlines,
    glossy candy buttons, donuts with faces. Type: Lilita One for game titles, Baloo 2 for everything else. */
@@ -726,6 +726,33 @@ body{background:
 .station{filter:saturate(.9) brightness(.94)}
 @media(max-width:700px){.factory{padding-bottom:84px}#baker{width:52px;height:78px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){#baker{transition:none}#baker .bk,#baker .arm{animation:none!important}}
+
+/* ================= PRO GAME UI (matches the arcade) ================= */
+header.hud{background:linear-gradient(180deg,#2c1f78,#1a1250)!important;border-bottom:3px solid #ffc93d!important;box-shadow:0 6px 0 rgba(120,60,0,.3),0 14px 30px rgba(0,0,0,.3)!important}
+header.hud .logo{font:400 26px "Lilita One",sans-serif!important;letter-spacing:.8px}
+header.hud .pill{background:linear-gradient(180deg,#3a2a92,#1f1560)!important;border:2px solid rgba(255,201,61,.85)!important;color:#ffd84a!important;box-shadow:0 3px 0 #0b0730,inset 0 1px 0 rgba(255,255,255,.25)!important}
+header.hud .pill *{color:inherit}
+header.hud .pill b,header.hud .pill strong{color:#ffd84a!important;font-family:"Lilita One",sans-serif!important;font-weight:400!important}
+header.hud .cbtn.round{border:0!important;color:#fff!important;background:linear-gradient(180deg,#b79cff,#7448ec 60%,#5a31d0)!important;box-shadow:0 4px 0 #3a1c96,0 10px 16px -6px rgba(30,10,90,.6),inset 0 2px 0 rgba(255,255,255,.55)!important}
+.ov{background:radial-gradient(circle at 50% 40%,rgba(40,20,110,.45),rgba(8,4,30,.75))!important}
+.ov .panel{color:#fff!important;background:linear-gradient(180deg,#4a37a6,#2a1d6e 60%,#1d1452)!important;border:5px solid #ffc93d!important;border-radius:30px!important;box-shadow:0 9px 0 #9c5600,0 0 0 9px rgba(255,255,255,.12),0 40px 80px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.3)!important;animation:proPanelIn .55s cubic-bezier(.25,1.7,.45,1) both}
+@keyframes proPanelIn{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.ov .panel h2{font:400 30px "Lilita One",sans-serif!important;letter-spacing:1px!important;color:#fff!important;background:linear-gradient(180deg,#ff7a95,#e8335c 60%,#c71f47)!important;text-shadow:0 3px 0 #8a1131!important;box-shadow:0 5px 0 #8a1131,0 12px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5)!important;border-color:#fff!important}
+.ov .panel p,.ov .panel .facts{color:#ddd6ff!important}
+.ov .panel .steps>div{background:rgba(10,5,40,.4)!important;color:#cfc6ff!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important}
+.ov .panel .steps b{color:#ffd84a!important;font:400 17px "Lilita One",sans-serif!important;letter-spacing:.4px}
+.ov .panel .cbtn.gold.big{position:relative;overflow:hidden;color:#fff!important;font:400 22px "Lilita One",sans-serif!important;letter-spacing:1px!important;text-transform:uppercase;border:0!important;background:linear-gradient(180deg,#9dff6e 0%,#33c93f 50%,#25ad31 100%)!important;box-shadow:0 5px 0 #178a22,0 12px 18px -6px rgba(20,120,30,.6),inset 0 2px 0 rgba(255,255,255,.7)!important;text-shadow:0 2px 0 #178a22}
+.ov .panel .cbtn.gold.big::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:proShine 3.2s ease-in-out infinite}
+@keyframes proShine{0%,60%{left:-40%}100%{left:130%}}
+.ov .panel .cbtn.ghost{color:#fff!important;font:400 18px "Lilita One",sans-serif!important;letter-spacing:.8px;border:0!important;background:linear-gradient(180deg,#8ec0ff,#3d7bff 55%,#2f66e0)!important;box-shadow:0 5px 0 #1d46a8,0 12px 18px -6px rgba(20,50,150,.55),inset 0 2px 0 rgba(255,255,255,.6)!important;text-shadow:0 2px 0 #1d46a8}
+.ov .panel .lb{background:rgba(10,5,40,.4)!important;color:#d6cfff!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important}
+.ov .panel .lb *{color:inherit}
+.ov .panel .lb h3,.ov .panel .lb b,.ov .panel .lb strong{color:#ffd84a!important}
+.ov .panel .score{font:400 76px/1 "Lilita One",sans-serif!important;color:transparent!important;background:linear-gradient(180deg,#fff 0%,#fff2b0 40%,#ffc93d 55%,#ff9a1c 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-stroke:2px #5a2a00;text-shadow:none!important;filter:drop-shadow(0 4px 0 #9c5600) drop-shadow(0 12px 16px rgba(0,0,0,.4))}
+.ov .panel .shopUp h3{color:#ffd84a!important;font:400 20px "Lilita One",sans-serif!important}
+.ov .panel .shopUp small{color:#cfc6ff!important}
+.ov .panel #ups .up{color:#2d2a4a!important}.ov .panel #ups .up b,.ov .panel #ups .up strong{color:#2d2a4a!important;font:400 17px "Lilita One",sans-serif!important;letter-spacing:.3px}
+.ov .panel .facts>*{color:#2d2a4a}
 </style>
 </head>
 <body>
