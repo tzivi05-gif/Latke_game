@@ -840,7 +840,9 @@ body{background:
   <a class="cbtn ghost" href="index.html">Back to the arcade</a>
 </div></div>
 
+<script src="assets/music.js"></script>
 <script>
+const MUSIC=window.ArcadeMusic||{play(){},stop(){},pause(){},resume(){},setRate(){},setMuted(){}};
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -869,7 +871,7 @@ const sfx={
 const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const paintMute=()=>{$('#muteBtn').innerHTML=muted?OFF:ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted))};
-$('#muteBtn').onclick=()=>{muted=!muted;store.set('fa-muted',muted);paintMute();tone(660)};
+$('#muteBtn').onclick=()=>{muted=!muted;store.set('fa-muted',muted);paintMute();tone(660);MUSIC.setMuted(muted)};MUSIC.setMuted(muted);
 paintMute();
 
 /* ---------- menu ---------- */
@@ -1233,7 +1235,7 @@ function clearFloor(){
 function startNight(){
   clearFloor();
   Object.assign(G,{mode:'run',coins:0,time:NIGHT_TIME,t:0,nextSpawn:.8,streak:0,nightServed:0});
-  [0,1,2].forEach(paintSeat);paintMenorahs(G.night);paintHud();ov(null);lastUI='';fitScreen();bakerHome();
+  [0,1,2].forEach(paintSeat);paintMenorahs(G.night);paintHud();ov(null);lastUI='';fitScreen();bakerHome();MUSIC.play('donut');
   tone(523,.1,'triangle');tone(784,.14,'triangle',.12,0,.08);
 }
 function newGame(){Object.assign(G,{night:1,total:0,spent:0,up:[],served:0,walkouts:0,mistakes:0});startNight()}
@@ -1245,7 +1247,7 @@ function paintShop(){
     G.spent+=u.price;G.up.push(u.id);[660,880,1175].forEach((f,i)=>tone(f,.1,'triangle',.1,0,i*.06));paintShop()});
 }
 function endNight(){
-  G.mode='between';G.total+=G.coins;
+  G.mode='between';G.total+=G.coins;MUSIC.stop();
   const goal=goalFor(G.night), passed=G.coins>=goal;
   [0,1,2].forEach(i=>customerLeaves(i,true));
   if(!passed||G.night===NIGHTS){setTimeout(()=>gameOver(passed),700);return}
@@ -1260,7 +1262,7 @@ function endNight(){
 }
 $('#nextBtn').onclick=()=>{G.night++;startNight()};
 function gameOver(won){
-  G.mode='over';
+  G.mode='over';MUSIC.stop();
   const bests=store.get('fa-best',{}),prev=bests.sufganiyah||0,nb=G.total>prev;
   if(nb){bests.sufganiyah=G.total;store.set('fa-best',bests)}
   paintMenorahs(won?8:G.night-1);
@@ -1273,8 +1275,8 @@ function gameOver(won){
   if(won)[523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,'triangle',.11,0,i*.11));else tone(220,.4,'triangle',.09,-60);
   $('#againBtn').focus();
 }
-function pause(){if(G.mode!=='run')return;G.mode='paused';ov('ovPause');$('#resumeBtn').focus()}
-function resume(){if(G.mode!=='paused')return;G.mode='run';ov(null);last=performance.now()}
+function pause(){if(G.mode!=='run')return;G.mode='paused';MUSIC.pause();ov('ovPause');$('#resumeBtn').focus()}
+function resume(){if(G.mode!=='paused')return;G.mode='run';MUSIC.resume();ov(null);last=performance.now()}
 
 /* ---------- the baker walks to whatever you use ---------- */
 const baker=$('#baker');let bkX=null,bkT=0,bkW=0;

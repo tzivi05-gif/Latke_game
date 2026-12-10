@@ -19,6 +19,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.js': 'text/javascript; charset=utf-8',
 };
 
 function cleanName(raw) {
@@ -125,6 +126,8 @@ function createApp({ dataFile = process.env.DATA_FILE || path.join(ROOT, 'data',
     // Only plain page/asset files at the project root or in assets/ are public: never server code, data or dotfiles.
     const inRoot = path.dirname(file) === ROOT || file.startsWith(path.join(ROOT, 'assets') + path.sep);
     if (!inRoot || !TYPES[ext] || path.basename(file).startsWith('.')) return send(res, 404, 'Not found', 'text/plain');
+    // Scripts are only served from assets/, so server code at the root is never public.
+    if (ext === '.js' && !file.startsWith(path.join(ROOT, 'assets') + path.sep)) return send(res, 404, 'Not found', 'text/plain');
     try {
       const data = await fsp.readFile(file);
       res.writeHead(200, { 'Content-Type': TYPES[ext], 'X-Content-Type-Options': 'nosniff' });

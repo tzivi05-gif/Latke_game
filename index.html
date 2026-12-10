@@ -209,8 +209,10 @@ body{background:
   </div>
 </section>
 
+<script src="assets/music.js"></script>
 <script>
 {
+const MUSIC=window.ArcadeMusic||{play(){},stop(){},pause(){},resume(){},setRate(){},setMuted(){}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>a+Math.random()*(b-a);
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -229,7 +231,8 @@ function tone(f,d=.12,type='sine',v=.14,slide=0,delay=0){
 const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function paintMute(){$$('.mute').forEach(b=>{b.innerHTML=muted?OFF:ON;b.setAttribute('aria-pressed',String(!muted))})}
-$$('.mute').forEach(b=>b.onclick=()=>{muted=!muted;store.set('fa-muted',muted);paintMute();tone(660)});
+$$('.mute').forEach(b=>b.onclick=()=>{muted=!muted;store.set('fa-muted',muted);paintMute();tone(660);MUSIC.setMuted(muted)});
+MUSIC.setMuted(muted);
 paintMute();
 
 /* ---------- canvas + shared fx ---------- */
@@ -588,7 +591,7 @@ const run={
   update(dt){
     this.t+=dt;this.shake=Math.max(0,this.shake-dt*30);
     if(this.caught){this.caught+=dt;this.chase=Math.min(1.3,this.chase+dt*1.6);if(this.caught>1.1&&!this.ended){this.ended=1;end(this.score())}return}
-    this.v=Math.min(30,13+this.dist*.011);this.dist+=this.v*dt;this.runP+=dt*(6+this.v*.28);
+    this.v=Math.min(30,13+this.dist*.011);MUSIC.setRate(1+(this.v-13)/50);this.dist+=this.v*dt;this.runP+=dt*(6+this.v*.28);
     this.curve=Math.sin(this.dist*.006)*.0062;
     this.x+=(this.lane*this.LANE-this.x)*Math.min(1,dt*14);this.cx+=(this.x-this.cx)*Math.min(1,dt*4);
     if(this.y>0||this.vy>0){this.vy-=24*dt;this.y+=this.vy*dt;if(this.y<=0){this.y=0;this.vy=0;tone(140,.05,'triangle',.05)}}
@@ -771,19 +774,19 @@ function open(key){
   $('#rTitle').textContent=game.title;$('#rHow').textContent=game.how;$('#rKeys').textContent=game.keys;
   parts=[];floats=[];game.start();state='ready';ov('ovReady');$('#startBtn').focus();
 }
-function begin(){clearTimeout(overTimer);parts=[];floats=[];game.start();state='run';ov(null);tone(523,.1,'triangle');tone(784,.14,'triangle',.12,0,.08);cv.focus()}
+function begin(){clearTimeout(overTimer);parts=[];floats=[];game.start();state='run';ov(null);MUSIC.play(game.key);tone(523,.1,'triangle');tone(784,.14,'triangle',.12,0,.08);cv.focus()}
 let overTimer=0;
 function end(score){
-  if(state!=='run')return;state='over';const g=game;
+  if(state!=='run')return;state='over';const g=game;MUSIC.stop();
   const prev=best[game.key]||0,nb=score>prev;if(nb){best[game.key]=score;store.set('fa-best',best)}
   clearTimeout(overTimer);overTimer=setTimeout(()=>{if(game!==g||state!=='over')return;$('#oScore').textContent=score;$('#oTitle').textContent=g.key==='meno'?'Rounds lit':g.key==='gelt'?'Tower score':g.key==='run'?'Run score':'Latkes scored';
     $('#ribbon').innerHTML=nb&&score>0?'<span class="ribbon">New best!</span>':'';$('#oBest').textContent=nb?'Old best: '+prev:'Your best: '+prev;
     ov('ovOver');$('#againBtn').focus();
     if(nb&&score>0)[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.12,0,i*.1));else tone(220,.35,'triangle',.1,-60)},500);
 }
-function pause(){if(state!=='run')return;state='paused';ov('ovPause');$('#resumeBtn').focus()}
-function resume(){if(state!=='paused')return;state='run';ov(null);last=performance.now()}
-function home(){clearTimeout(overTimer);state='idle';game=null;ov(null);show('home');paintBest()}
+function pause(){if(state!=='run')return;state='paused';MUSIC.pause();ov('ovPause');$('#resumeBtn').focus()}
+function resume(){if(state!=='paused')return;state='run';MUSIC.resume();ov(null);last=performance.now()}
+function home(){clearTimeout(overTimer);state='idle';MUSIC.stop();game=null;ov(null);show('home');paintBest()}
 
 $$('.card[data-game]').forEach(c=>c.onclick=()=>open(c.dataset.game));
 $$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')})});

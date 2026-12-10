@@ -47,6 +47,10 @@ test('serves pages but never server code or data', async () => {
   assert.equal((await fetch(base + '/')).status, 200);
   assert.equal((await fetch(base + '/sufganiyah.html')).status, 200);
   assert.equal((await fetch(base + '/server.js')).status, 404);
+  const music = await fetch(base + '/assets/music.js');
+  assert.equal(music.status, 200);
+  assert.match(music.headers.get('content-type'), /javascript/);
+  assert.equal((await fetch(base + '/test/server.test.js')).status, 404);
   assert.equal((await fetch(base + '/package.json')).status, 404);
   assert.equal((await fetch(base + '/%2e%2e/%2e%2e/etc/passwd')).status, 404);
 });
