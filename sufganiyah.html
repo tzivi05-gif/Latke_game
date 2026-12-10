@@ -586,6 +586,51 @@ body{background:
 
 .seat{min-height:210px}
 @media(max-width:700px){.seat{min-height:162px}}
+
+/* ================= 3D front counter =================
+   A real counter: a top you look down onto (in perspective), a rounded lip,
+   and a wooden front with raised panels and a dark kick plate. */
+.shop::after{display:none}
+.counter3d{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:1;pointer-events:none;perspective:700px}
+.counter3d .top{position:absolute;left:-2%;right:-2%;bottom:40px;height:46px;transform:rotateX(62deg);transform-origin:50% 100%;
+  background:linear-gradient(180deg,#e9d3b6,#fbf1e3 55%,#fff9f0);box-shadow:inset 0 -3px 0 #fff,inset 0 10px 18px rgba(120,70,30,.25)}
+.counter3d .front{position:absolute;left:0;right:0;bottom:0;height:42px;border-top:4px solid #fff3e2;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 78%,rgba(0,0,0,.28) 78%,rgba(0,0,0,.4)),
+    repeating-linear-gradient(90deg,rgba(70,30,5,.45) 0 2px,rgba(255,225,190,.45) 2px 4px,transparent 4px 96px),
+    linear-gradient(180deg,#d9955c,#c27a42 60%,#9c5a2c);
+  box-shadow:0 -2px 0 rgba(120,60,20,.35),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.3)}
+.counter3d .front::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:rgba(255,230,200,.5);box-shadow:0 1px 0 rgba(90,40,10,.35)}
+.seat,.seat.closed,.seat:not(.has){padding-bottom:58px}
+.seat{min-height:222px}
+.hearts{bottom:14px;z-index:2}
+@media(max-width:700px){
+  .counter3d{height:38px}
+  .counter3d .top{bottom:25px;height:28px}
+  .counter3d .front{height:27px;border-top-width:3px;background:
+    linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 75%,rgba(0,0,0,.3) 75%),
+    repeating-linear-gradient(90deg,rgba(70,30,5,.45) 0 2px,rgba(255,225,190,.45) 2px 4px,transparent 4px 64px),
+    linear-gradient(180deg,#d9955c,#c27a42 60%,#9c5a2c)}
+  .counter3d .front::before{top:3px}
+  .seat,.seat.closed,.seat:not(.has){padding-bottom:36px}
+  .seat{min-height:170px}
+  .hearts{bottom:8px}
+}
+
+.counter3d{height:76px}
+.counter3d .top{bottom:44px;height:58px;transform:rotateX(48deg);background:linear-gradient(180deg,#d9bf9c,#f6e7d2 40%,#fffaf2);border-radius:6px 6px 0 0}
+.counter3d .front{height:46px;border-top:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.18)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22110%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%23c98349%22/%3E%3Crect%20x%3D%229%22%20y%3D%2214%22%20width%3D%2292%22%20height%3D%2272%22%20rx%3D%226%22%20fill%3D%22%23d8955a%22/%3E%3Cpath%20d%3D%22M9%2086V20a6%206%200%200%201%206-6h86%22%20fill%3D%22none%22%20stroke%3D%22%23f3c08d%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M101%2014v66a6%206%200%200%201-6%206H9%22%20fill%3D%22none%22%20stroke%3D%22%238f5228%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%22100%22%20fill%3D%22%237a4220%22/%3E%3C/svg%3E") 0 0/110px 100% repeat-x;box-shadow:inset 0 -7px 0 #6e3a18,inset 0 -9px 0 rgba(0,0,0,.25)}
+.counter3d .front::before{top:-8px;height:10px;border-radius:5px;background:linear-gradient(180deg,#fffaf2,#e8d2b4 60%,#c8a57c);box-shadow:0 3px 4px rgba(80,40,10,.35)}
+.seat,.seat.closed,.seat:not(.has){padding-bottom:64px}
+.seat{min-height:228px}
+@media(max-width:700px){
+  .counter3d{height:44px}
+  .counter3d .top{bottom:27px;height:34px}
+  .counter3d .front{height:28px;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.18)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22110%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%23c98349%22/%3E%3Crect%20x%3D%229%22%20y%3D%2214%22%20width%3D%2292%22%20height%3D%2272%22%20rx%3D%226%22%20fill%3D%22%23d8955a%22/%3E%3Cpath%20d%3D%22M9%2086V20a6%206%200%200%201%206-6h86%22%20fill%3D%22none%22%20stroke%3D%22%23f3c08d%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M101%2014v66a6%206%200%200%201-6%206H9%22%20fill%3D%22none%22%20stroke%3D%22%238f5228%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%222%22%20height%3D%22100%22%20fill%3D%22%237a4220%22/%3E%3C/svg%3E") 0 0/66px 100% repeat-x;box-shadow:inset 0 -4px 0 #6e3a18}
+  .counter3d .front::before{top:-5px;height:6px}
+  .seat,.seat.closed,.seat:not(.has){padding-bottom:40px}
+  .seat{min-height:174px}
+}
 </style>
 </head>
 <body>
@@ -636,6 +681,7 @@ body{background:
 
     <section class="shop" aria-label="Customers at the counter">
       <div class="seats" id="seats"></div>
+      <div class="counter3d" aria-hidden="true"><i class="top"></i><i class="front"></i></div>
     </section>
   </main>
 </div>
