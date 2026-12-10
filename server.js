@@ -7,7 +7,7 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 
 const ROOT = __dirname;
-const GAMES = new Set(['sufganiyah', 'latke', 'gelt', 'meno']);
+const GAMES = new Set(['sufganiyah', 'latke', 'gelt', 'meno', 'maccabee']);
 const MAX_SCORE = 100000;
 const KEEP_PER_GAME = 100;
 const POST_COOLDOWN_MS = 2000;

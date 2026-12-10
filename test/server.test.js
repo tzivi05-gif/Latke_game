@@ -55,3 +55,8 @@ test('cleanName trims and limits length', () => {
   assert.equal(cleanName(''), 'Anonymous');
   assert.equal(cleanName('a'.repeat(30)).length, 16);
 });
+
+test('accepts Maccabee Run scores', async () => {
+  const r = await fetch(base + '/api/scores?game=maccabee');
+  assert.equal(r.status, 200);
+});
