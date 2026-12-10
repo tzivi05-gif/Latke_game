@@ -409,6 +409,62 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
   .floor{gap:10px}
   .tip{display:none}
 }
+
+/* ================= game skin =================
+   Mobile-game look: a shop front with an awning and one long wooden counter,
+   bright chunky machines, white tile buttons, and a slim hint bar. */
+.coach{width:min(1180px,100%);padding:14px clamp(10px,2vw,22px) 0;justify-content:center;gap:8px}
+.mascot{width:44px;height:44px}
+.bubble{flex:0 1 auto;border-radius:99px;min-height:0;padding:9px 22px;font-size:16px}
+.bubble::after{display:none}
+/* shop front */
+.shop{position:relative;border-radius:30px;overflow:hidden;padding:36px 14px 0;background:radial-gradient(60% 90% at 50% 0%,rgba(255,214,120,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 26px,transparent 26px 52px),linear-gradient(180deg,#4a3596,#2e2172);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 26px 44px -18px rgba(0,0,0,.7)}
+.shop::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;z-index:2;background:repeating-linear-gradient(90deg,#ff6f9f 0 36px,#fff4f8 36px 72px);-webkit-mask:linear-gradient(#000,#000) top/100% 15px no-repeat,radial-gradient(circle 18px at 18px 12px,#000 97%,transparent) 0 0/36px 30px repeat-x;mask:linear-gradient(#000,#000) top/100% 15px no-repeat,radial-gradient(circle 18px at 18px 12px,#000 97%,transparent) 0 0/36px 30px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.shop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#f3b47c,#c77a43 70%,#a85f30);box-shadow:inset 0 4px 0 rgba(255,226,190,.9),inset 0 -5px 8px rgba(80,30,0,.35),0 -8px 16px rgba(0,0,0,.25)}
+.seats{position:relative}
+.seat,.seat.closed,.seat:not(.has){background:none;box-shadow:none;border-radius:0;overflow:visible;opacity:1;padding-bottom:38px}
+.seat::after{display:none}
+.seat.has.can,.seat.has.can:hover{box-shadow:none}
+.seat.has.can .order{box-shadow:0 0 0 3px #3fcf95,0 0 26px rgba(63,207,149,.6)}
+.seat.has.can:hover .order{transform:translateY(-3px)}
+.order{transition:transform .15s,box-shadow .15s}
+.seat .empty{color:rgba(255,255,255,.4);font-weight:700}
+.seat.closed .empty{font-size:12px;padding:5px 12px;border-radius:10px;background:rgba(0,0,0,.25);color:rgba(255,255,255,.5);margin:auto}
+.hearts{bottom:9px}
+.seat kbd{color:rgba(255,255,255,.5)}
+/* machines */
+.station{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c) 45%,var(--cd));box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -7px 0 rgba(0,0,0,.18),0 20px 32px -14px rgba(0,0,0,.65);filter:saturate(.6) brightness(.78);transition:filter .2s,transform .2s,box-shadow .2s}
+.station.live{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c) 45%,var(--cd));filter:none;transform:translateY(-4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -7px 0 rgba(0,0,0,.18),0 0 0 4px #ffd45e,0 0 40px rgba(255,212,94,.55),0 22px 34px -14px rgba(0,0,0,.65)}
+.st-head h3{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.badge{background:rgba(255,255,255,.28);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.st-head .hint{color:rgba(255,255,255,.9)}
+.opt{background:#fff;border-radius:16px;box-shadow:inset 0 -4px 0 rgba(42,33,96,.12),0 4px 0 rgba(0,0,0,.18)}
+.opt:not(:disabled):hover{background:#fff;transform:translateY(-2px)}
+.opt:not(:disabled):active{transform:translateY(3px);box-shadow:inset 0 -1px 0 rgba(42,33,96,.12),0 1px 0 rgba(0,0,0,.18)}
+.opt:disabled{opacity:.55;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.opt.pick{background:linear-gradient(180deg,#ffe58a,#ffbe33)}
+.station .cbtn.gold,.station .cbtn.mint,.station .cbtn.toss{background:#fff;color:var(--cd);box-shadow:inset 0 -5px 0 rgba(42,33,96,.12),0 5px 0 rgba(0,0,0,.2),0 12px 18px -8px rgba(0,0,0,.4)}
+.station .cbtn:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(42,33,96,.12),0 1px 0 rgba(0,0,0,.2)}
+.station .cbtn:disabled{filter:none;opacity:.55}
+#fryBtn,#giveBtn{font-family:Unbounded,system-ui,sans-serif;font-weight:700}
+.station .wide kbd{color:var(--cd);opacity:.6}
+.belt{border-radius:22px}
+@media(max-width:700px){
+  .coach{padding-top:10px}.mascot{width:34px;height:34px}.bubble{font-size:13px;padding:7px 14px}
+  .shop{border-radius:20px;padding:28px 6px 0}
+  .shop::before{height:24px}
+  .shop::after{height:26px}
+  .seat,.seat.closed,.seat:not(.has){padding-bottom:26px}
+  .hearts{bottom:6px}
+  .station{border-radius:16px}
+  .opt{border-radius:11px}
+  #fryBtn,#giveBtn{font-size:11px}
+  .shop{padding-top:24px}.shop::before{height:22px}
+  .who svg{width:38px;height:38px}.order svg{width:26px;height:26px}.order{padding:11px 4px 3px;margin-bottom:4px}.order ul{font-size:10px}
+  .opt{min-height:37px}.opt svg{width:17px;height:17px}
+  .coach{padding-top:6px}
+  .floor{gap:9px}
+}
 </style>
 </head>
 <body>
