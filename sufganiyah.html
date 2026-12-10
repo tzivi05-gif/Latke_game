@@ -648,6 +648,30 @@ body{background:
   .counter3d.back .front{height:23px;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(0,0,0,.2)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22110%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%23b97a48%22/%3E%3Crect%20x%3D%229%22%20y%3D%2216%22%20width%3D%2292%22%20height%3D%2268%22%20rx%3D%226%22%20fill%3D%22%23c98a55%22/%3E%3Cpath%20d%3D%22M9%2084V22a6%206%200%200%201%206-6h86%22%20fill%3D%22none%22%20stroke%3D%22%23e8b585%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M101%2016v62a6%206%200%200%201-6%206H9%22%20fill%3D%22none%22%20stroke%3D%22%2383492a%22%20stroke-width%3D%224%22/%3E%3Crect%20width%3D%222%22%20height%3D%22100%22%20fill%3D%22%236e3a1c%22/%3E%3C/svg%3E") 0 0/66px 100% repeat-x;box-shadow:inset 0 -4px 0 #5e3016}
   .counter3d.back .front::before{top:-5px;height:6px}
 }
+
+/* ================= movie lighting =================
+   Warm key light from above, soft vignette, string lights under the awning,
+   glossy appliance highlights, a polished floor and a metal belt sheen. */
+.grade{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(70% 55% at 50% 8%,rgba(255,226,160,.28),transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 58%,rgba(50,15,45,.38) 100%)}
+.bulbs{position:absolute;left:0;right:0;top:30px;height:22px;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 20px 12px,#fff6c8 0 4px,rgba(255,214,110,.75) 5px,transparent 11px) 0 0/80px 22px repeat-x,
+             radial-gradient(circle at 60px 12px,#ffe1ef 0 4px,rgba(255,120,170,.7) 5px,transparent 11px) 0 0/80px 22px repeat-x;
+  animation:twinkle 2.4s ease-in-out infinite}
+.bulbs::before{content:"";position:absolute;left:0;right:0;top:4px;height:10px;border-top:2px solid rgba(80,40,60,.55);border-radius:50%/0 0 100% 100%;
+  background:none;-webkit-mask:none}
+@keyframes twinkle{50%{filter:brightness(1.25) saturate(1.2)}}
+.station::before{content:"";position:absolute;left:6px;right:6px;top:4px;height:42%;border-radius:18px 18px 40% 40%/18px 18px 22px 22px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));mix-blend-mode:screen}
+.station{outline:2px solid rgba(255,255,255,.18);outline-offset:-4px}
+.belt::after{content:"";position:absolute;left:14px;right:14px;top:14px;height:30%;border-radius:12px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent)}
+.shop::before{background:radial-gradient(ellipse 60% 40% at 50% 98%,rgba(255,255,255,.45),transparent 70%),repeating-conic-gradient(#fdf3e6 0 25%,#e6cfb2 0 50%) 0 0/64px 64px}
+.order{background:linear-gradient(180deg,#ffffff,#f3f0ff)!important}
+.who svg{filter:drop-shadow(0 10px 6px rgba(60,25,10,.35)) drop-shadow(0 0 1px rgba(0,0,0,.2))}
+.dn .pic{filter:drop-shadow(0 0 10px rgba(255,200,120,.25))}
+.counter3d .front{filter:saturate(1.1)}
+@media(max-width:700px){.bulbs{top:22px;height:18px;background-size:60px 18px,60px 18px;background-position:0 0,0 0}.station::before{border-radius:12px 12px 30% 30%}}
+@media(prefers-reduced-motion:reduce){.bulbs{animation:none}}
 </style>
 </head>
 <body>
@@ -666,6 +690,7 @@ body{background:
 
   <div class="coach"><span class="mascot"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="22" ry="3.5" fill="#2d2a4a" opacity=".2"/><ellipse cx="40" cy="53" rx="30" ry="21" fill="#e9a04b" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M13 62Q40 76 67 62" stroke="#ffe0a8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 49C12 36 26 32 40 32C54 32 68 36 68 49C65 54 61 53 60 50C58 56 53 56 51 51C48 56 42 56 40 51C37 56 31 56 29 51C27 56 21 55 20 50C18 54 14 53 12 49Z" fill="#ff8fb8" stroke="#2d2a4a" stroke-width="2.5" stroke-linejoin="round"/><g stroke-width="2.4" stroke-linecap="round"><path d="M22 41l3-2" stroke="#3d7bff"/><path d="M56 40l3 2" stroke="#ffc93d"/><path d="M45 37l3 1" stroke="#fff"/></g><path d="M25 32C18 32 15 22 22 18C22 10 32 7 36 12C39 6 50 7 51 13C58 11 64 19 58 25C59 28 57 32 55 32Z" fill="#fff" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="27" width="30" height="8" rx="3" fill="#fff" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="32" cy="59" rx="3" ry="3.6" fill="#2d2a4a"/><ellipse cx="48" cy="59" rx="3" ry="3.6" fill="#2d2a4a"/><circle cx="33" cy="57.6" r="1.1" fill="#fff"/><circle cx="49" cy="57.6" r="1.1" fill="#fff"/><path d="M36 64Q40 68 44 64" stroke="#2d2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="63" rx="4" ry="2.4" fill="#ff7a9a" opacity=".6"/><ellipse cx="55" cy="63" rx="4" ry="2.4" fill="#ff7a9a" opacity=".6"/></svg></span><div class="bubble" id="coach" role="status" aria-live="polite"></div></div>
   <main class="floor">
+    <div class="bulbs" aria-hidden="true"></div>
     <section class="factory" aria-label="Donut conveyor belt">
         <div class="belt" id="belt">
         <span class="rail l"></span><span class="rail r"></span>
@@ -701,6 +726,7 @@ body{background:
       <div class="seats" id="seats"></div>
       <div class="counter3d" aria-hidden="true"><i class="top"></i><i class="front"></i></div>
     </section>
+    <div class="grade" aria-hidden="true"></div>
   </main>
 </div>
 
