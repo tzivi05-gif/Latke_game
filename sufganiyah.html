@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sufganiyos Factory</title>
-<meta name="claude:search" content="Sufganiyos Factory: a Chanukah donut-shop game. Donuts ride a conveyor belt past icing, toppings and filling; copy each order and serve it. Eight nights and a menorah that lights as you go.">
+<title>Donut Factory</title>
+<meta name="claude:search" content="Donut Factory: a Chanukah donut-shop game. Donuts ride a conveyor belt past icing, toppings and filling; copy each order and serve it. Eight nights and a menorah that lights as you go.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -340,6 +340,75 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
 .up:disabled{opacity:.55;cursor:default}
 .up.own{opacity:1}.up.own i{background:linear-gradient(180deg,#7af2c0,#1fb67a);color:#fff}
 @media(max-width:860px){.order.think{flex-direction:column;gap:4px;text-align:center}.order.think span{font-size:11px}.order.think b{width:30px;height:30px;font-size:16px}}
+
+/* ================= bakery scene layout =================
+   Customers stand at the counter along the top, the belt runs left to right,
+   and each machine sits under its spot on the belt with its buttons. */
+.floor{display:flex;flex-direction:column;gap:18px;max-width:1180px;padding:clamp(10px,2vw,22px);--g:14px}
+.shop{order:0;position:static;margin:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:0}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);flex:none}
+.seat{min-height:160px}
+.factory{display:flex;flex-direction:column;gap:20px;grid-template:none}
+.belt{height:124px;border-radius:28px;background:linear-gradient(180deg,#20223d,#3d4270 50%,#20223d)}
+.belt::before{inset:13px 0;border:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,rgba(255,255,255,.07) 50%,transparent 75%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#5d6295 0 22px,#4c5185 22px 44px);background-size:100% 100%,44px 100%}
+.belt.moving::before{animation:rollx .55s linear infinite}
+@keyframes rollx{to{background-position:0 0,44px 0}}
+.belt .rail{left:0;right:0;width:auto;height:13px;background:radial-gradient(circle at 6.5px 6.5px,#fff 0,#d9dcf0 2px,#8a90b8 5px,#3a3e63 6px,transparent 6.5px) 0 0/13px 13px repeat-x}
+.belt .rail.l{top:0;bottom:auto}.belt .rail.r{bottom:0;top:auto}
+.belt.moving .rail{animation:railx .55s linear infinite}
+@keyframes railx{to{background-position:13px 0}}
+.vat{left:0;right:auto;top:auto;bottom:9px;width:calc((100% - 4*var(--g))/5);height:56%;border-radius:20px 20px 24px 24px}
+.lane{inset:0}
+.dn{left:calc((100% - 4*var(--g))/5*(var(--slot) + .5) + var(--g)*var(--slot));top:50%;width:auto;height:94%;aspect-ratio:1;transform:translate(-50%,-50%);transition:left var(--mv,.55s) cubic-bezier(.5,0,.4,1),opacity .35s,transform .35s}
+.dn.gone{transform:translate(-50%,-90%) scale(.4)}
+.dn.trash{transform:translate(-50%,40%) rotate(40deg) scale(.6)}
+.stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g)}
+.station{grid-column:auto;justify-content:flex-start;gap:9px;padding:14px 10px 12px;position:relative}
+.station::after{right:auto;left:50%;top:-19px;width:30px;height:18px;margin:0 0 0 -15px;border-radius:8px 8px 0 0}
+.st-head{flex-wrap:wrap;justify-content:center;gap:4px 7px;text-align:center}
+.st-head .hint{margin:0;width:100%;min-height:32px;display:flex;align-items:center;justify-content:center;text-align:center}
+.opts{grid-template-columns:1fr 1fr;gap:7px}
+.opt{flex-direction:column;justify-content:center;gap:3px;padding:6px 3px;min-height:68px;font-size:12.5px;line-height:1.1;text-align:center}
+.opt svg{width:30px;height:30px}
+#fryBtn{flex:1;min-height:100px;flex-direction:column;white-space:normal;text-align:center;line-height:1.15;padding:8px}
+.row2{flex:1;flex-direction:column;gap:8px}
+#giveBtn{flex:2;min-height:70px;white-space:normal;line-height:1.15;padding:6px}
+#trashBtn{flex:1;min-height:44px}
+.tip{text-align:center;display:block;color:#b9b2e8}
+@media(max-width:700px){
+  .floor{gap:12px;--g:6px;padding:8px}
+  .seat{min-height:0}
+  .factory{gap:14px}
+  .belt{height:82px;border-radius:18px}
+  .belt::before{inset:10px 0}
+  .belt .rail{height:10px;background-size:10px 10px}
+  .station{padding:9px 4px 7px;gap:6px;border-radius:16px}
+  .station::after{top:-15px;width:22px;height:14px;margin-left:-11px}
+  .badge{width:24px;height:24px}.badge svg{width:13px;height:13px}
+  .st-head h3{font-size:10px;width:100%}
+  .st-head .hint{min-height:30px}
+  .st-head .hint:not(:has(.for)){display:flex;font-size:10px}
+  .for{font-size:0;gap:0;padding:0 2px}.for svg{width:28px;height:28px}
+  .opts{grid-template-columns:1fr;gap:5px}
+  .opt{min-height:48px;font-size:9.5px;padding:3px 1px;border-radius:11px;letter-spacing:-.2px}
+  .opt svg{width:22px;height:22px}
+  #fryBtn,#giveBtn{font-size:12px;padding:4px;border-radius:13px}
+  #trashBtn{font-size:12px;padding:0 4px}
+  .coach{padding-top:8px}
+  .seat{padding-bottom:22px}.seat::after{height:22px}
+  .cust{gap:2px;padding:6px 4px 0}
+  .who svg{width:46px;height:46px}.who b{font-size:10px}
+  .order{padding:12px 4px 4px;margin-bottom:6px}.order svg{width:34px;height:34px}.order ul{font-size:10.5px}
+  .order.think{padding:8px 4px}
+  .hearts{bottom:3px}.hearts svg{width:12px;height:12px}
+  .opt kbd,.wide kbd,.seat kbd{display:none}
+  .opt{min-height:40px;gap:1px}.opt svg{width:19px;height:19px}
+  .station .badge{display:none}
+  .st-head .hint{min-height:28px}
+  .order ul{line-height:1.15}.order svg{width:30px;height:30px}
+  .floor{gap:10px}
+  .tip{display:none}
+}
 </style>
 </head>
 <body>
@@ -347,7 +416,7 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
 <div class="app">
   <header class="hud">
     <a class="cbtn round" href="index.html" aria-label="Back to the arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="logo outline"><span>Sufganiyos</span> Factory</div>
+    <div class="logo outline"><span>Donut</span> Factory</div>
     <div class="grow"></div>
     <div class="pill" title="Night"><span class="ic"><svg viewBox="0 0 40 40"><path d="M25 5a15.5 15.5 0 1 0 10.5 25.5A13 13 0 0 1 25 5z" fill="#ffc93d" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="16" r="2" fill="#e39a10"/><circle cx="14" cy="25" r="1.6" fill="#e39a10"/></svg></span><b id="night">1<span>/8</span></b><svg class="menorah" id="hudMenorah" viewBox="0 0 120 60" aria-hidden="true"></svg></div>
     <div class="pill clock" title="Time left"><span class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#ffe1ec" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M20 14v8l5 3.5" stroke="#2d2a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M15 4.5h10" stroke="#2d2a4a" stroke-width="3.5" stroke-linecap="round"/></svg></span><div class="bar"><i id="timeBar"></i></div><b id="timeTxt">80s</b></div>
@@ -358,46 +427,46 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
 
   <div class="coach"><span class="mascot"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="22" ry="3.5" fill="#2d2a4a" opacity=".2"/><ellipse cx="40" cy="53" rx="30" ry="21" fill="#e9a04b" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M13 62Q40 76 67 62" stroke="#ffe0a8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 49C12 36 26 32 40 32C54 32 68 36 68 49C65 54 61 53 60 50C58 56 53 56 51 51C48 56 42 56 40 51C37 56 31 56 29 51C27 56 21 55 20 50C18 54 14 53 12 49Z" fill="#ff8fb8" stroke="#2d2a4a" stroke-width="2.5" stroke-linejoin="round"/><g stroke-width="2.4" stroke-linecap="round"><path d="M22 41l3-2" stroke="#3d7bff"/><path d="M56 40l3 2" stroke="#ffc93d"/><path d="M45 37l3 1" stroke="#fff"/></g><path d="M25 32C18 32 15 22 22 18C22 10 32 7 36 12C39 6 50 7 51 13C58 11 64 19 58 25C59 28 57 32 55 32Z" fill="#fff" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="27" width="30" height="8" rx="3" fill="#fff" stroke="#2d2a4a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="32" cy="59" rx="3" ry="3.6" fill="#2d2a4a"/><ellipse cx="48" cy="59" rx="3" ry="3.6" fill="#2d2a4a"/><circle cx="33" cy="57.6" r="1.1" fill="#fff"/><circle cx="49" cy="57.6" r="1.1" fill="#fff"/><path d="M36 64Q40 68 44 64" stroke="#2d2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="63" rx="4" ry="2.4" fill="#ff7a9a" opacity=".6"/><ellipse cx="55" cy="63" rx="4" ry="2.4" fill="#ff7a9a" opacity=".6"/></svg></span><div class="bubble" id="coach" role="status" aria-live="polite"></div></div>
   <main class="floor">
-    <section class="factory" aria-label="Donut conveyor belt">
-      <div class="station" data-st="0">
-        <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5 8a3 3 0 0 1-3 2.5h-9a3 3 0 0 1-3-2.5z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 2.5c-1 1.5 1 2.5 0 4.5M15 2.5c-1 1.5 1 2.5 0 4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Fryer</h3><span class="hint" id="hint0">Drop in some dough</span></div>
-        <button class="cbtn gold wide" id="fryBtn">Fry a donut <kbd>Space</kbd></button>
-      </div>
-      <div class="station" data-st="1">
-        <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M3.5 4l17 4-9.5 13z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8l5 1.2" stroke="#ff6f9f" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Icing</h3><span class="hint" id="hint1"></span></div>
-        <div class="opts" id="opts1"></div>
-      </div>
-      <div class="station" data-st="2">
-        <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="3" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><rect x="7.5" y="3.5" width="9" height="5" rx="2" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="13" r="1.4" fill="#ff6f9f"/><circle cx="14" cy="15.5" r="1.4" fill="#3d7bff"/><circle cx="10.5" cy="18" r="1.4" fill="#ffc93d"/></svg></span><h3>Toppings</h3><span class="hint" id="hint2"></span></div>
-        <div class="opts" id="opts2"></div>
-      </div>
-      <div class="station" data-st="3">
-        <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2.5c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.5 12 2.5z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14.5a3 3 0 0 0 3 3" stroke="#9b72ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Filling</h3><span class="hint" id="hint3"></span></div>
-        <div class="opts" id="opts3"></div>
-      </div>
-      <div class="station" data-st="4">
-        <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><rect x="2.5" y="16" width="19" height="3.5" rx="1.75" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="6.3" r="1.7" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Ready to serve</h3><span class="hint" id="hint4"></span></div>
-        <div class="row2"><button class="cbtn mint wide" id="giveBtn">Give to customer <kbd>G</kbd></button><button class="cbtn wide toss" id="trashBtn">Toss <kbd>T</kbd></button></div>
-      </div>
-      <div class="belt" id="belt">
-        <span class="rail l"></span><span class="rail r"></span>
-        <div class="vat" id="vat"><i style="left:22%"></i><i style="left:48%;animation-delay:.3s"></i><i style="left:72%;animation-delay:.6s"></i></div>
-        <span class="mark" style="top:40%"></span><span class="mark" style="top:60%"></span><span class="mark" style="top:80%"></span>
-        <div class="lane" id="lane"></div>
-      </div>
+    <section class="shop" aria-label="Customers at the counter">
+      <div class="seats" id="seats"></div>
     </section>
 
-    <section class="shop" aria-label="Customers">
-      <h2>Counter <small id="seatNote">Tap to give</small></h2>
-      <div class="seats" id="seats"></div>
-      <p class="tip">Keys: Space fry · 1–4 · QWER · ASDF · G give · T toss · P pause</p>
+    <section class="factory" aria-label="Donut conveyor belt">
+        <div class="belt" id="belt">
+        <span class="rail l"></span><span class="rail r"></span>
+        <div class="vat" id="vat"><i style="left:22%"></i><i style="left:48%;animation-delay:.3s"></i><i style="left:72%;animation-delay:.6s"></i></div>
+        <div class="lane" id="lane"></div>
+      </div>
+      <div class="stations">
+        <div class="station" data-st="0">
+          <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5 8a3 3 0 0 1-3 2.5h-9a3 3 0 0 1-3-2.5z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 2.5c-1 1.5 1 2.5 0 4.5M15 2.5c-1 1.5 1 2.5 0 4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Fryer</h3><span class="hint" id="hint0">Drop in some dough</span></div>
+          <button class="cbtn gold wide" id="fryBtn">Fry a donut <kbd>Space</kbd></button>
+        </div>
+        <div class="station" data-st="1">
+          <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M3.5 4l17 4-9.5 13z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8l5 1.2" stroke="#ff6f9f" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Icing</h3><span class="hint" id="hint1"></span></div>
+          <div class="opts" id="opts1"></div>
+        </div>
+        <div class="station" data-st="2">
+          <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="3" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><rect x="7.5" y="3.5" width="9" height="5" rx="2" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="13" r="1.4" fill="#ff6f9f"/><circle cx="14" cy="15.5" r="1.4" fill="#3d7bff"/><circle cx="10.5" cy="18" r="1.4" fill="#ffc93d"/></svg></span><h3>Toppings</h3><span class="hint" id="hint2"></span></div>
+          <div class="opts" id="opts2"></div>
+        </div>
+        <div class="station" data-st="3">
+          <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2.5c4 5 6.5 8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.5 12 2.5z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 14.5a3 3 0 0 0 3 3" stroke="#9b72ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Filling</h3><span class="hint" id="hint3"></span></div>
+          <div class="opts" id="opts3"></div>
+        </div>
+        <div class="station" data-st="4">
+          <div class="st-head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0z" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><rect x="2.5" y="16" width="19" height="3.5" rx="1.75" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="6.3" r="1.7" fill="#fff" stroke="#2d2a4a" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Serve</h3><span class="hint" id="hint4"></span></div>
+          <div class="row2"><button class="cbtn mint wide" id="giveBtn">Give <kbd>G</kbd></button><button class="cbtn wide toss" id="trashBtn">Toss <kbd>T</kbd></button></div>
+        </div>
+      </div>
     </section>
+    <p class="tip">Keys: Space fry · 1–4 icing · QWER topping · ASDF filling · G give · T toss · J K L customers · P pause</p>
   </main>
 </div>
 
 <div class="ov on" id="ovStart"><div class="panel">
   <svg class="menorah" viewBox="0 0 120 60" aria-hidden="true" id="startMenorah"></svg>
-  <h2>Sufganiyos Factory</h2>
+  <h2>Donut Factory</h2>
   <p>Copy each order. Hit the goal. Light the next candle.</p>
   <div class="steps"><div><b>1. Order</b>Tap a customer</div><div><b>2. Fry</b>Start a donut</div><div><b>3. Copy</b>Match the ticket</div><div><b>4. Give</b>Hand it over</div></div>
   <button class="cbtn gold big" id="startBtn">Open the shop</button>
