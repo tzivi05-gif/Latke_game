@@ -51,8 +51,8 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
 .st-head .hint{margin-left:auto;font-size:13px;color:var(--mute);text-align:right}
 .station.live .hint{color:var(--ink);font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.opt{position:relative;display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:40px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:13px;line-height:1.1;text-align:left;transition:transform .08s,background .12s}
-.opt svg{width:22px;height:22px;flex:none}
+.opt{position:relative;display:flex;align-items:center;gap:7px;padding:6px 8px;min-height:50px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:13px;line-height:1.1;text-align:left;transition:transform .08s,background .12s}
+.opt svg{width:28px;height:28px;flex:none}
 .opt:not(:disabled):hover{background:var(--gold)}
 .opt:not(:disabled):active{transform:translateY(2px)}
 .opt:disabled{opacity:.4;cursor:default}
@@ -153,6 +153,19 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
 .submit button{min-height:46px;border-radius:8px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font-weight:700;padding:0 16px;font-family:"Atkinson Hyperlegible",sans-serif}
 .submit button:disabled{opacity:.5}
 
+/* helper bar, name tags, ticket chips */
+.coach{width:min(1280px,100%);margin:0 auto;padding:10px clamp(12px,2vw,24px) 0}
+.coach>div{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--card);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;min-height:42px}
+.coach>div::before{content:"Next";flex:none;background:var(--gold);color:var(--ink);border-radius:5px;padding:1px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.coach b{color:var(--gold)}
+.dn .pic{width:100%;height:100%}
+.tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:5px;font-weight:700;font-size:11.5px;line-height:1.3;padding:0 6px;white-space:nowrap;color:var(--ink)}
+.tag:empty{display:none}
+.for{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:1px 7px 1px 2px;font-size:13px;color:var(--ink);font-weight:700}
+.for svg{width:28px;height:28px}
+.opt.pick{background:var(--gold);animation:pick 1s ease-in-out infinite}
+@keyframes pick{50%{box-shadow:0 0 0 4px var(--flame)}}
+.toss{flex:0 0 auto!important;padding:0 16px}
 @media(hover:none){kbd{display:none}}
 @media(max-width:860px){
   .floor{grid-template-columns:minmax(0,1fr)}
@@ -176,7 +189,8 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
   .hud{gap:8px}.hide-s{display:none}.clock{width:70px}.menorah{height:30px}.stat b{font-size:19px}
   .factory{grid-template-rows:repeat(5,minmax(84px,auto));column-gap:14px}
   .station{margin:3px 0;padding:7px 8px;gap:5px}
-  .st-head h3{font-size:15px}.st-head .hint{display:none}
+  .st-head h3{font-size:15px}.st-head .hint:not(:has(.for)){display:none}.for{font-size:11px}.for svg{width:22px;height:22px}
+  .coach>div{font-size:14px;padding:6px 10px;min-height:36px}.coach{padding-top:8px}
   .opt{flex-direction:column;justify-content:center;gap:2px;font-size:10.5px;padding:4px 2px;text-align:center;min-height:46px}
   .opts{gap:4px}
 }
@@ -197,6 +211,7 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
     <button class="icon-btn" id="muteBtn" aria-label="Toggle sound"></button>
   </header>
 
+  <div class="coach" id="coach" role="status" aria-live="polite"></div>
   <main class="floor">
     <section class="factory" aria-label="Donut conveyor belt">
       <div class="station" data-st="0">
@@ -217,7 +232,7 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
       </div>
       <div class="station" data-st="4">
         <div class="st-head"><span class="num">5</span><h3>Ready to serve</h3><span class="hint" id="hint4"></span></div>
-        <div class="row2"><button class="wide ghosty" id="trashBtn">Toss it <kbd>T</kbd></button></div>
+        <div class="row2"><button class="wide" id="giveBtn">Give to customer <kbd>G</kbd></button><button class="wide ghosty toss" id="trashBtn">Toss <kbd>T</kbd></button></div>
       </div>
       <div class="belt" id="belt">
         <span class="rail l"></span><span class="rail r"></span>
@@ -230,7 +245,7 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
     <section class="shop" aria-label="Customers">
       <h2>Counter <small id="seatNote">Tap a customer to give them the donut</small></h2>
       <div class="seats" id="seats"></div>
-      <p class="tip">Keys: Space fry · 1–4 icing · Q W E R toppings · A S D F filling · J K L serve · T toss · P pause</p>
+      <p class="tip">Keys: Space fry · 1–4 icing · Q W E R toppings · A S D F filling · G give · J K L pick a customer · T toss · P pause</p>
     </section>
   </main>
 </div>
@@ -239,7 +254,7 @@ kbd{font:700 10px "Atkinson Hyperlegible",sans-serif}
   <svg class="menorah" viewBox="0 0 120 60" aria-hidden="true" id="startMenorah"></svg>
   <h2>Sufganiyah Factory</h2>
   <p>It's Hanukkah and the line is out the door. Read the ticket, make the donut exactly like it says, and earn enough by closing time to light tomorrow's candle.</p>
-  <div class="steps"><div><b>Fry</b>Drop dough in the fryer</div><div><b>Decorate</b>Pick icing, topping and filling as it rolls down</div><div><b>Serve</b>Tap the customer it matches</div></div>
+  <div class="steps"><div><b>1. Fry</b>Tap Fry, or tap a customer to start their donut</div><div><b>2. Copy</b>At each stop, pick what their ticket says</div><div><b>3. Give</b>Tap Give when it reaches the end</div></div>
   <button class="big" id="startBtn">Open the shop</button>
   <a class="ghost" href="index.html">Back to the arcade</a>
   <div class="lb" id="lbStart"></div>
@@ -409,24 +424,40 @@ const seatsFor=n=>n<3?2:3;
 const at=slot=>G.donuts.find(d=>d.slot===slot&&!d.dead);
 const arrived=d=>d&&G.t>=d.arrive;
 
-function makeDonut(){
+const hasDonut=c=>G.donuts.some(d=>d.for===c);
+const waiting=()=>G.seats.filter(c=>c&&!c.leaving&&!hasDonut(c)).sort((a,b)=>a.no-b.no);
+function makeDonut(forC){
   const el=document.createElement('div');el.className='dn';el.style.setProperty('--slot','-0.8');
-  const d={id:G.id++,slot:0,fry:0,icing:null,topping:null,filling:null,done:false,arrive:0,el,lastFry:-1};
-  el.innerHTML=donutSVG(d);$('#lane').append(el);
+  const d={id:G.id++,slot:0,fry:0,icing:null,topping:null,filling:null,done:false,arrive:0,el,lastFry:-1,for:forC||null};
+  el.innerHTML='<div class="pic"></div><span class="tag"></span>';el.firstChild.innerHTML=donutSVG(d);paintTag(d);$('#lane').append(el);
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.setProperty('--slot','0')));
   G.donuts.push(d);return d;
 }
-function redraw(d,pop){d.el.innerHTML=donutSVG(d);if(pop){d.el.classList.remove('pop');void d.el.offsetWidth;d.el.classList.add('pop')}}
+function paintTag(d){d.el.querySelector('.tag').textContent=d.for?d.for.name:''}
+function redraw(d,pop){d.el.firstChild.innerHTML=donutSVG(d);if(pop){d.el.classList.remove('pop');void d.el.offsetWidth;d.el.classList.add('pop')}}
 function removeDonut(d,cls){d.dead=true;d.el.classList.add(cls);setTimeout(()=>d.el.remove(),400);G.donuts=G.donuts.filter(x=>x!==d)}
 
-function fry(){
+function fry(forC){
   if(G.mode!=='run'||at(0))return;
-  makeDonut();sfx.fry();$('#vat').classList.add('hot');
+  makeDonut(forC||waiting()[0]);sfx.fry();lastUI='';$('#vat').classList.add('hot');
 }
 function apply(st,id){
   if(G.mode!=='run')return;
   const d=at(st);if(!d||d.done||!arrived(d))return;
   d[STATIONS[st].field]=id;d.done=true;redraw(d,true);sfx.splat();
+}
+function give(){
+  const d=at(4);if(G.mode!=='run'||!d||!arrived(d))return;
+  if(d.for&&!d.for.leaving&&G.seats[d.for.seat]===d.for)serve(d.for.seat);
+  else{const b=$('#giveBtn');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+}
+function onSeat(i){
+  if(G.mode!=='run')return;
+  const c=G.seats[i],d=at(4);
+  if(!c||c.leaving)return;
+  if(d&&arrived(d))return serve(i);
+  if(!hasDonut(c)&&!at(0))return fry(c);
+  say(i,hasDonut(c)?'Mine is coming!':'Fryer is busy',true);
 }
 function trash(){
   const d=at(4);if(G.mode!=='run'||!d||!arrived(d))return;
@@ -444,7 +475,7 @@ function newCustomer(seat){
   const used=G.seats.filter(Boolean).map(c=>c.name);
   const name=pick(NAMES.filter(n=>!used.includes(n)));
   const look={skin:pick(SKIN),hair:pick(HAIR),shirt:pick(SHIRT),long:Math.random()<.45,hat:pick(['none','kippah','beanie','none']),hatC:pick(['#1d4fd8','#ffffff','#e2504c','#4fbf8a','#f6c744'])};
-  const wait=Math.max(22,46-G.night*3);
+  const wait=Math.max(24,58-G.night*4);
   G.orderNo=(G.orderNo||100)+1;const c={no:G.orderNo,name,look,order:newOrder(G.night),patience:1,rate:1/wait,mood:0,leaving:false,seat};
   G.seats[seat]=c;paintSeat(seat);sfx.bell();
 }
@@ -469,6 +500,7 @@ function coinPop(i,n){const el=document.createElement('div');el.className='coin'
 function customerLeaves(i,happy){
   const c=G.seats[i];if(!c||c.leaving)return;c.leaving=true;
   const el=$$('.seat')[i].querySelector('.cust');if(el)el.classList.add('leave');
+  G.donuts.forEach(d=>{if(d.for===c){d.for=null;paintTag(d)}});lastUI='';
   setTimeout(()=>{if(G.seats[i]===c){G.seats[i]=null;paintSeat(i)}},happy?900:500);
 }
 function serve(i){
@@ -507,22 +539,50 @@ function paintStations(){
     if(s===0)return d?(d.fry>=1?'wait':'fry'):'free';
     if(s===4)return d&&arrived(d)?'ready':'free';
     return d&&arrived(d)?(d.done?'wait':'live'):'free'});
-  const key=live.join()+G.mode;
+  const key=live.join()+G.mode+[0,1,2,3,4].map(s=>at(s)?.for?.no||'').join()+(waiting()[0]?.no||'');
   const anyMoving=G.donuts.some(d=>G.t<d.arrive&&d.slot>0);
   $('#belt').classList.toggle('moving',anyMoving&&G.mode==='run');
   if(key===lastUI)return;lastUI=key;
   const run=G.mode==='run';
   $$('.station').forEach((el,s)=>el.classList.toggle('live',run&&(live[s]==='live'||live[s]==='ready'||(s===0&&live[0]==='free'))));
   $('#fryBtn').disabled=!run||live[0]!=='free';
-  $('#hint0').textContent=live[0]==='fry'?'Sizzling…':live[0]==='wait'?'Waiting for room below':'Drop in some dough';
+  const next=waiting()[0];
+  $('#fryBtn').innerHTML=(live[0]==='free'&&next?`Fry for ${esc(next.name)}`:'Fry a donut')+' <kbd>Space</kbd>';
+  $('#hint0').textContent=live[0]==='fry'?'Sizzling…':live[0]==='wait'?'Waiting for room below':'';
+  const chip=c=>c?`<span class="for">${donutSVG({...c.order,fry:1})}${esc(c.name)}</span>`:'';
   for(let s=1;s<=3;s++){
-    $$(`#opts${s} .opt`).forEach(b=>b.disabled=!run||live[s]!=='live');
-    $('#hint'+s).textContent=live[s]==='live'?'Pick one':live[s]==='wait'?'Belt is full below':'';
+    const d=at(s),c=d&&d.for, want=c&&live[s]==='live'&&G.night===1?c.order[STATIONS[s].field]:null;
+    $$(`#opts${s} .opt`).forEach(b=>{b.disabled=!run||live[s]!=='live';b.classList.toggle('pick',b.dataset.id===want)});
+    $('#hint'+s).innerHTML=live[s]==='live'?(c?chip(c):'Pick one'):live[s]==='wait'?'Belt is full below':'';
   }
+  const r=at(4),rc=r&&r.for&&!r.for.leaving?r.for:null;
   $('#trashBtn').disabled=!run||live[4]!=='ready';
-  $('#hint4').textContent=live[4]==='ready'?'Tap the matching customer':'';
+  $('#giveBtn').disabled=!run||live[4]!=='ready'||!rc;
+  $('#giveBtn').innerHTML=(rc&&live[4]==='ready'?`Give to ${esc(rc.name)}`:'Give')+' <kbd>G</kbd>';
+  $('#hint4').innerHTML=live[4]==='ready'?(rc?chip(rc):'Tap a customer to give it to'):'';
   $$('.seat').forEach(el=>el.classList.toggle('can',run&&live[4]==='ready'));
 }
+
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const FIELD_WORD={icing:'icing',topping:'topping',filling:'filling'};
+let lastCoach='';
+function coachText(){
+  if(G.mode!=='run')return'';
+  const r=at(4);
+  if(r&&arrived(r))return r.for&&!r.for.leaving?`Tap <b>Give to ${esc(r.for.name)}</b>`:'Nobody owns this one. Tap a customer whose ticket matches, or toss it.';
+  for(let s=3;s>=1;s--){const d=at(s);if(d&&arrived(d)&&!d.done){
+    const f=STATIONS[s].field,c=d.for;
+    if(!c)return`Pick ${f==='icing'?'an':'a'} ${FIELD_WORD[f]}`;
+    const want=STATIONS[s].opts.find(o=>o.id===c.order[f]).name;
+    return G.night===1?`${esc(c.name)} wants <b>${want}</b>. Tap it.`:`Pick the ${FIELD_WORD[f]} on ${esc(c.name)}'s ticket`}}
+  const f=at(0);if(f&&f.fry<1)return'Frying… one second';
+  const w=waiting()[0];
+  if(w&&!at(0))return`Tap <b>Fry for ${esc(w.name)}</b> (or tap any customer)`;
+  if(!G.seats.some(Boolean))return'Waiting for the first customer…';
+  if(G.donuts.length)return'Rolling down the belt…';
+  return'Everyone has a donut on the way';
+}
+function paintCoach(){const t=coachText();if(t===lastCoach)return;lastCoach=t;$("#coach").innerHTML=t?`<div><span>${t}</span></div>`:'';}
 
 /* ---------- loop ---------- */
 function update(dt){
@@ -536,6 +596,8 @@ function update(dt){
     const d=at(s);
     if(d&&d.done&&arrived(d)&&!at(s+1)){d.slot=s+1;d.done=s+1===4;d.arrive=G.t+MOVE_TIME;d.el.style.setProperty('--slot',String(d.slot));sfx.move()}
   }
+  // spare donuts go to whoever has waited longest (furthest-along donut first)
+  for(const d of G.donuts.filter(d=>!d.for).sort((a,b)=>b.slot-a.slot)){const w=waiting()[0];if(!w)break;d.for=w;paintTag(d);lastUI=''}
   // customers
   for(let i=0;i<3;i++){
     const c=G.seats[i];if(!c||c.leaving)continue;
@@ -553,7 +615,7 @@ function update(dt){
   paintHud();
 }
 let last=0;
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.mode==='run')update(dt);paintStations();requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.mode==='run')update(dt);paintStations();paintCoach();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
 /* ---------- flow ---------- */
@@ -579,7 +641,7 @@ function endNight(){
     $('#nTitle').textContent=`Night ${G.night} done!`;
     $('#nCoins').textContent=G.coins;
     $('#nFacts').innerHTML=`<span>Goal <b>${goal}</b></span><span>Served <b>${G.nightServed}</b></span><span>Total <b>${G.total}</b></span>`;
-    $('#nNext').textContent=`Night ${G.night+1}: goal ${goalFor(G.night+1)} coins.`+(G.night+1===2?' Customers start asking for fillings!':G.night+1===3?' A third seat opens at the counter.':' Customers get a little less patient.');
+    $('#nNext').textContent=`Night ${G.night+1}: goal ${goalFor(G.night+1)} coins.`+(G.night+1===2?' Customers start asking for fillings, and from now on there are no hints about which button to press.':G.night+1===3?' A third seat opens at the counter.':' Customers get a little less patient.');
     ov('ovNight');$('#nextBtn').focus();[523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.1,0,i*.1));
   },700);
 }
@@ -602,15 +664,15 @@ function pause(){if(G.mode!=='run')return;G.mode='paused';ov('ovPause');$('#resu
 function resume(){if(G.mode!=='paused')return;G.mode='run';ov(null);last=performance.now()}
 $('#startBtn').onclick=newGame;$('#againBtn').onclick=newGame;$('#restartBtn').onclick=newGame;
 $('#resumeBtn').onclick=resume;$('#pauseBtn').onclick=()=>G.mode==='paused'?resume():pause();
-$('#fryBtn').onclick=fry;$('#trashBtn').onclick=trash;
+$('#fryBtn').onclick=()=>fry();$('#trashBtn').onclick=trash;$('#giveBtn').onclick=give;
 $$('.opt').forEach(b=>b.onclick=()=>apply(+b.dataset.st,b.dataset.id));
 $('#seats').innerHTML=[0,1,2].map(i=>`<button class="seat" data-seat="${i}"></button>`).join('');
-$$('.seat').forEach((b,i)=>b.onclick=()=>serve(i));
+$$('.seat').forEach((b,i)=>b.onclick=()=>onSeat(i));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 const KEYS={};
 [[1,ICING],[2,TOPPING],[3,FILLING]].forEach(([st,list])=>list.forEach(o=>KEYS[o.key.toLowerCase()]=()=>apply(st,o.id)));
-Object.assign(KEYS,{' ':fry,j:()=>serve(0),k:()=>serve(1),l:()=>serve(2),t:trash,backspace:trash});
+Object.assign(KEYS,{' ':()=>fry(),g:give,j:()=>onSeat(0),k:()=>onSeat(1),l:()=>onSeat(2),t:trash,backspace:trash});
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
   const k=e.key.toLowerCase();
