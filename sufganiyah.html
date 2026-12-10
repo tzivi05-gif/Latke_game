@@ -465,6 +465,34 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
   .coach{padding-top:6px}
   .floor{gap:9px}
 }
+
+/* ================= picture tickets =================
+   Orders and buttons speak in pictures, like a real game, not in lists of words. */
+kbd,.seat kbd,.opt kbd,.wide kbd{display:none!important}
+.order{flex-direction:column!important;align-items:center;gap:6px!important;padding:10px 12px 10px!important;border-radius:22px!important}
+.order .tk svg{width:84px!important;height:84px!important;display:block}
+.order .tk{display:flex;justify-content:center;width:100%}
+.order{flex:0 0 auto!important;min-width:150px}
+.order .ics{display:flex;gap:6px}
+.order .ics i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1eeff;box-shadow:inset 0 2px 3px rgba(60,40,150,.18)}
+.order .ics svg{width:22px!important;height:22px!important}
+.order::after,.order::before{display:none!important}
+.order.think{padding:14px!important}
+.order.think b{width:52px;height:52px;font-size:28px}
+.cust{align-items:flex-end}
+.opt{gap:4px;font-size:11px;color:var(--mute)}
+.opt svg{width:38px;height:38px}
+@media(max-width:700px){
+  .order{padding:6px 4px!important;gap:3px!important;border-radius:14px!important}
+  .order{min-width:0;width:100%;justify-content:center;height:auto!important;flex:none!important}
+  .seat .empty{font-size:12px}
+  .opt svg{width:20px!important;height:20px!important}
+  .opt{min-height:36px!important}
+  .order .tk svg{width:36px!important;height:36px!important}
+  .order .ics{gap:2px}.order .ics i{width:22px;height:22px}.order .ics svg{width:15px!important;height:15px!important}
+  .order.think{padding:8px!important}.order.think b{width:34px;height:34px;font-size:18px}
+  .opt{font-size:8.5px;gap:1px}.opt svg{width:24px;height:24px}
+}
 </style>
 </head>
 <body>
@@ -516,7 +544,6 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
         </div>
       </div>
     </section>
-    <p class="tip">Keys: Space fry · 1–4 icing · QWER topping · ASDF filling · G give · T toss · J K L customers · P pause</p>
   </main>
 </div>
 
@@ -651,31 +678,50 @@ function optIcon(field,o){
   if(o.id==='stars')return'<svg viewBox="0 0 24 24">'+star(12,12.5,9).replace('stroke-width="1.3"','stroke-width="1.6"')+'</svg>';
   return`<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" fill="${o.color}" stroke="#1d2340" stroke-width="1.3"/></svg>`;
 }
-const SKIN=['#f6d2b8','#e8b48f','#c98b62','#9a6440','#6d4428'];
-const HAIR=['#2b1d14','#5a3a22','#a8692e','#d9b36a','#1c1c24','#8c8c96'];
-const SHIRT=['#e2504c','#4fbf8a','#f6c744','#9b6bff','#ff8a2a','#ffffff','#2fb4d6'];
+const SKIN=['#f9d9c2','#f1c3a0','#dba079','#b87a52','#8a5636'];
+const HAIR=['#2a1d16','#4a3020','#6b4429','#9a6a3a','#c99a5b','#1d1b22'];
+const SHIRT_B=['#ffffff','#ffffff','#dfeaff','#ffffff','#e9f3ff'];
+const SHIRT_G=['#3b4fa8','#e2627f','#2a9d8f','#8a5fc9','#f08a4b','#1f6fb2'];
+const GIRLS=['Faigy','Chani','Rivky','Esty','Malky','Suri','Baila','Brochy','Gitty'];
 const NAMES=['Shmuly','Chaim','Yanky','Moishy','Duvi','Faigy','Chani','Rivky','Esty','Malky','Suri','Shloimy','Yossi','Mendy','Tzviki','Baila','Brochy','Leiby','Dovid','Gitty'];
+function makeLook(name){
+  const girl=GIRLS.includes(name);
+  return{girl,skin:pick(SKIN),hair:pick(HAIR),shirt:girl?pick(SHIRT_G):pick(SHIRT_B),
+    hat:girl?(Math.random()<.5?'band':'none'):'kippah',hatC:girl?pick(['#ff7aa2','#ffffff','#ffc93d','#7fb2ff']):pick(['#1f2a55','#1f2a55','#222','#ffffff','#2f5bd3']),
+    tie:!girl&&Math.random()<.3,curly:Math.random()<.3};
+}
+/* Simple, flat cartoon people: one clean outline, normal proportions, no shiny gradients. */
 function personSVG(p,mood){
-  const K='#2d2a4a', O=`stroke="rgba(42,33,96,.4)" stroke-width="2" stroke-linejoin="round"`;
+  const K='#2d2a4a', O=`stroke="${K}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+  const darker=mix(p.skin,'#7a3b1e',.22);
   let s='<svg viewBox="0 0 100 100" aria-hidden="true">';
-  s+=`<path d="M17 104C17 84 31 76 50 76C69 76 83 84 83 104Z" fill="${p.shirt}" ${O}/><path d="M40 78Q50 87 60 78" fill="none" ${O}/>`;
-  if(p.long)s+=`<path d="M20 46C15 70 21 84 30 87H70C79 84 85 70 80 46Z" fill="${p.hair}" ${O}/>`;
-  s+=`<circle cx="22" cy="50" r="6" fill="${p.skin}" ${O}/><circle cx="78" cy="50" r="6" fill="${p.skin}" ${O}/>`;
-  s+=`<circle cx="50" cy="47" r="29" fill="${p.skin}" ${O}/><circle cx="50" cy="47" r="29" fill="url(#gGloss)" opacity=".7"/>`;
-  s+=`<path d="M21 45C19 23 35 15 50 15C65 15 81 23 79 45C72 35 63 30 53 32C44 28 30 33 21 45Z" fill="${p.hair}" ${O}/>`;
-  if(p.hat==='kippah')s+=`<path d="M37 20C39 12 61 12 63 20Z" fill="${p.hatC}" ${O}/>`;
-  if(p.hat==='beanie')s+=`<path d="M20 37C20 9 80 9 80 37Z" fill="${p.hatC}" ${O}/><rect x="17" y="31" width="66" height="11" rx="5.5" fill="#fff" ${O}/><circle cx="50" cy="9" r="6" fill="#fff" ${O}/>`;
-  const eye=(x)=>`<ellipse cx="${x}" cy="50" rx="4.4" ry="5.4" fill="${K}"/><circle cx="${x+1.6}" cy="47.8" r="1.7" fill="#fff"/>`;
-  if(mood===0)s+=`<path d="M35 51Q40 44 45 51M55 51Q60 44 65 51" fill="none" stroke="${K}" stroke-width="3.4" stroke-linecap="round"/>`;
-  else s+=eye(40)+eye(60);
-  if(mood===2)s+=`<path d="M34 40L44 38M66 40L56 38" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
-  if(mood===3)s+=`<path d="M34 37L45 42M66 37L55 42" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/><path d="M73 24l5 5m0-5l-5 5" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>`;
-  s+=`<ellipse cx="31" cy="60" rx="6" ry="3.6" fill="${mood===3?'#ff4d4d':'#ff7a9a'}" opacity="${mood===3?.45:.55}"/><ellipse cx="69" cy="60" rx="6" ry="3.6" fill="${mood===3?'#ff4d4d':'#ff7a9a'}" opacity="${mood===3?.45:.55}"/>`;
-  const m=[`<path d="M42 61Q50 72 58 61Z" fill="#8a2f45" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/><path d="M46 66.5Q50 64.5 54 66.5Q52 69 50 69Q48 69 46 66.5Z" fill="#ff8fa8"/>`,
-    `<path d="M43 62Q50 68 57 62" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
-    `<path d="M43 65Q46.5 61.5 50 65Q53.5 68.5 57 65" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
-    `<path d="M43 67Q50 60 57 67" fill="none" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>`][mood];
-  return s+m+'</svg>';
+  // long hair behind the head
+  if(p.girl)s+=`<path d="M27 44C25 64 27 80 32 88H68C73 80 75 64 73 44C73 26 63 19 50 19C37 19 27 26 27 44Z" fill="${p.hair}" ${O}/>`;
+  // body + neck
+  s+=`<path d="M18 104C18 88 28 80 42 78H58C72 80 82 88 82 104Z" fill="${p.shirt}" ${O}/>`;
+  s+=`<path d="M43 66V79Q50 84 57 79V66Z" fill="${darker}" ${O}/>`;
+  if(!p.girl){s+=`<path d="M41 78L50 88L59 78" fill="#fff" ${O}/>`;if(p.tie)s+=`<path d="M48 86L50 84L52 86L53 99H47Z" fill="${pick(['#1f2a55','#7a1f2b','#2d2a4a'])}" ${O}/>`}
+  else s+=`<path d="M42 78Q50 85 58 78" fill="none" ${O}/>`;
+  // ears + head
+  s+=`<ellipse cx="29.5" cy="49" rx="4.5" ry="6" fill="${p.skin}" ${O}/><ellipse cx="70.5" cy="49" rx="4.5" ry="6" fill="${p.skin}" ${O}/>`;
+  s+=`<ellipse cx="50" cy="47" rx="21" ry="23" fill="${p.skin}" ${O}/>`;
+  // hair on top
+  if(p.girl)s+=`<path d="M29 46C28 30 37 22 50 22C63 22 72 30 71 46C66 38 60 33 52 31C46 35 37 39 29 46Z" fill="${p.hair}" ${O}/>`;
+  else if(p.curly)s+=`<path d="M29 45C27 35 31 27 37 25C39 20 46 19 50 21C54 18 62 20 64 25C70 27 73 35 71 45C69 40 66 37 62 36C58 38 54 36 50 35C46 37 41 37 38 36C34 37 31 40 29 45Z" fill="${p.hair}" ${O}/>`;
+  else s+=`<path d="M29 45C28 31 37 23 50 23C63 23 72 31 71 45C68 39 64 35 58 34C52 36 42 36 36 34C33 37 30 41 29 45Z" fill="${p.hair}" ${O}/>`;
+  if(p.hat==='kippah')s+=`<path d="M40 25.5C42 19.5 58 19.5 60 25.5C55 27 45 27 40 25.5Z" fill="${p.hatC}" ${O}/>`;
+  if(p.hat==='band')s+=`<path d="M31 38C38 28 62 28 69 38" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M31 38C38 28 62 28 69 38" fill="none" stroke="${p.hatC}" stroke-width="3.6" stroke-linecap="round"/>`;
+  // face
+  const brow=[`M38 41Q42 39 46 41M54 41Q58 39 62 41`,`M38 41.5Q42 40 46 41.5M54 41.5Q58 40 62 41.5`,`M38 39.5Q42 39 46 41M54 41Q58 39 62 39.5`,`M38 39L46 42M54 42L62 39`][mood];
+  s+=`<path d="${brow}" fill="none" stroke="${p.girl?p.hair:K}" stroke-width="2.2" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="42" cy="48" rx="3.1" ry="3.8" fill="${K}"/><ellipse cx="58" cy="48" rx="3.1" ry="3.8" fill="${K}"/><circle cx="43.1" cy="46.6" r="1.2" fill="#fff"/><circle cx="59.1" cy="46.6" r="1.2" fill="#fff"/>`;
+  s+=`<path d="M49 51.5Q50 55 52 54" fill="none" stroke="${darker}" stroke-width="2" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="36" cy="56" rx="3.6" ry="2.1" fill="${mood===3?'#ff6b6b':'#ff9aa8'}" opacity="${mood===3?.6:.45}"/><ellipse cx="64" cy="56" rx="3.6" ry="2.1" fill="${mood===3?'#ff6b6b':'#ff9aa8'}" opacity="${mood===3?.6:.45}"/>`;
+  s+=[`<path d="M43.5 58.5Q50 66 56.5 58.5Z" fill="#a8344e" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M45.5 59.3H54.5" stroke="#fff" stroke-width="1.6"/>`,
+      `<path d="M44 59Q50 63.5 56 59" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>`,
+      `<path d="M45 61H55" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>`,
+      `<path d="M44.5 62.5Q50 57.5 55.5 62.5" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>`][mood];
+  return s+'</svg>';
 }
 function menorahSVG(lit){
   const K='#2d2a4a';
@@ -764,7 +810,7 @@ function newOrder(n){
 function newCustomer(seat){
   const used=G.seats.filter(Boolean).map(c=>c.name);
   const name=pick(NAMES.filter(n=>!used.includes(n)));
-  const look={skin:pick(SKIN),hair:pick(HAIR),shirt:pick(SHIRT),long:Math.random()<.45,hat:pick(['none','kippah','beanie','none']),hatC:pick(['#1d4fd8','#ffffff','#e2504c','#4fbf8a','#f6c744'])};
+  const look=makeLook(name);
   const wait=Math.max(24,58-G.night*4)*(has('music')?1.3:1);
   G.orderNo=(G.orderNo||100)+1;const c={no:G.orderNo,name,look,order:newOrder(G.night),patience:1,rate:1/wait,mood:0,leaving:false,seat,taken:false};
   G.seats[seat]=c;paintSeat(seat);sfx.bell();
@@ -776,10 +822,10 @@ function paintSeat(i){
   if(!c){el.innerHTML=i>=seatsFor(G.night)?'<div class="empty">Opens night 3</div>':'<div class="empty">Next customer…</div>';el.setAttribute('aria-label','Empty seat');return}
   const o=c.order;
   if(!c.taken){
-    el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div><div class="order think"><b>?</b><span>Tap to take my order</span></div></div><div class="hearts"></div>`;
+    el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div><div class="order think"><b>?</b></div></div><div class="hearts"></div>`;
     el.setAttribute('aria-label',`${c.name} is ready to order`);c.hc=-1;paintPatience(i);return}
   el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div>
-    <div class="order"><div class="no"><span>No. ${c.no}</span><span>1 x sufganiya</span></div>${donutSVG({...o,fry:1})}<ul><li><span>Icing:</span> ${nameOf(ICING,o.icing)}</li><li><span>Top:</span> ${nameOf(TOPPING,o.topping)}</li><li><span>Fill:</span> ${nameOf(FILLING,o.filling)}</li></ul></div></div>
+    <div class="order"><div class="tk">${donutSVG({...o,fry:1})}</div><div class="ics">${[['icing',ICING,o.icing],['topping',TOPPING,o.topping],['filling',FILLING,o.filling]].map(([f,l,id])=>`<i title="${nameOf(l,id)}">${optIcon(f,l.find(x=>x.id===id))}</i>`).join('')}</div></div></div>
     <div class="hearts"></div>`;
   el.setAttribute('aria-label',`${c.name} wants ${nameOf(ICING,o.icing)}, ${nameOf(TOPPING,o.topping)}, ${nameOf(FILLING,o.filling)}`);
   c.hc=-1;paintPatience(i);
