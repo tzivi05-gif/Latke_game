@@ -1,6 +1,6 @@
-# Festival Arcade
+# Chanukah Arcade
 
-Four Hanukkah mini-games with a home screen, plus a small Node backend for a shared leaderboard.
+Four Chanukah mini-games with a home screen, plus a small Node backend for a shared leaderboard.
 
 ## Run it
 
@@ -12,7 +12,7 @@ Then open http://localhost:3000. (Needs Node 18+, no packages to install.) You c
 
 ## Games
 
-- **Sufganiyah Factory** – a donut shop. Fry a donut, then as it rolls down the conveyor belt pick its icing, topping and filling at each station. Copy the customer's order exactly and tap them to serve it. Hit each night's coin goal to light the next menorah candle, all 8 nights. Faster service = bigger tips; a streak of correct orders adds a bonus.
+- **Sufganiyos Factory** – a donut shop. Fry a donut, then as it rolls down the conveyor belt pick its icing, topping and filling at each station. Copy the customer's order exactly and tap them to serve it. Hit each night's coin goal to light the next menorah candle, all 8 nights. Faster service = bigger tips; a streak of correct orders adds a bonus.
 - **Latke Catch** – slide the pan to catch falling latkes. Golden = 3 pts, burnt = lose a life, combos multiply your score.
 - **Gelt Tower** – drop sliding gold coins onto a stack. Overhang falls off; 3 perfect drops grow the coin back.
 - **Menorah Memory** – watch the candles light up, then repeat the order. One more each round.

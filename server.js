@@ -1,4 +1,4 @@
-// Festival Arcade backend: serves the game pages and keeps a shared leaderboard.
+// Chanukah Arcade backend: serves the game pages and keeps a shared leaderboard.
 // No dependencies. Run with `npm start` (or `node server.js`), then open http://localhost:3000
 'use strict';
 const http = require('node:http');
@@ -152,5 +152,5 @@ module.exports = { createApp, cleanName };
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
-  createApp().listen(port, () => console.log(`Festival Arcade running at http://localhost:${port}`));
+  createApp().listen(port, () => console.log(`Chanukah Arcade running at http://localhost:${port}`));
 }
