@@ -631,6 +631,23 @@ body{background:
   .seat,.seat.closed,.seat:not(.has){padding-bottom:40px}
   .seat{min-height:174px}
 }
+
+/* ================= 3D back counter =================
+   The machines stand on a real counter: marble top in perspective, a lip, wooden panels. */
+.factory::after,.factory::before{display:none}
+.factory{padding-bottom:46px}
+.stations{position:relative;z-index:1}
+.counter3d.back{left:-18px;right:-18px;height:66px;z-index:0}
+.counter3d.back .top{left:0;right:0;bottom:36px;height:52px;transform:rotateX(58deg);background:linear-gradient(180deg,#d8cfe6,#f3effa 45%,#ffffff);box-shadow:inset 0 10px 16px rgba(90,70,140,.2)}
+.counter3d.back .front{height:38px;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(0,0,0,.2)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22110%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%23b97a48%22/%3E%3Crect%20x%3D%229%22%20y%3D%2216%22%20width%3D%2292%22%20height%3D%2268%22%20rx%3D%226%22%20fill%3D%22%23c98a55%22/%3E%3Cpath%20d%3D%22M9%2084V22a6%206%200%200%201%206-6h86%22%20fill%3D%22none%22%20stroke%3D%22%23e8b585%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M101%2016v62a6%206%200%200%201-6%206H9%22%20fill%3D%22none%22%20stroke%3D%22%2383492a%22%20stroke-width%3D%224%22/%3E%3Crect%20width%3D%222%22%20height%3D%22100%22%20fill%3D%22%236e3a1c%22/%3E%3C/svg%3E") 0 0/110px 100% repeat-x;box-shadow:inset 0 -6px 0 #5e3016,0 12px 16px -6px rgba(60,20,30,.45)}
+.counter3d.back .front::before{top:-7px;height:9px;background:linear-gradient(180deg,#ffffff,#e4ddf0 60%,#b8aecb)}
+@media(max-width:700px){
+  .factory{padding-bottom:28px}
+  .counter3d.back{left:-8px;right:-8px;height:42px}
+  .counter3d.back .top{bottom:22px;height:32px}
+  .counter3d.back .front{height:23px;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(0,0,0,.2)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22110%22%20height%3D%22100%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22110%22%20height%3D%22100%22%20fill%3D%22%23b97a48%22/%3E%3Crect%20x%3D%229%22%20y%3D%2216%22%20width%3D%2292%22%20height%3D%2268%22%20rx%3D%226%22%20fill%3D%22%23c98a55%22/%3E%3Cpath%20d%3D%22M9%2084V22a6%206%200%200%201%206-6h86%22%20fill%3D%22none%22%20stroke%3D%22%23e8b585%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M101%2016v62a6%206%200%200%201-6%206H9%22%20fill%3D%22none%22%20stroke%3D%22%2383492a%22%20stroke-width%3D%224%22/%3E%3Crect%20width%3D%222%22%20height%3D%22100%22%20fill%3D%22%236e3a1c%22/%3E%3C/svg%3E") 0 0/66px 100% repeat-x;box-shadow:inset 0 -4px 0 #5e3016}
+  .counter3d.back .front::before{top:-5px;height:6px}
+}
 </style>
 </head>
 <body>
@@ -677,6 +694,7 @@ body{background:
           <div class="row2"><button class="cbtn mint wide" id="giveBtn">Give <kbd>G</kbd></button><button class="cbtn wide toss" id="trashBtn">Toss <kbd>T</kbd></button></div>
         </div>
       </div>
+      <div class="counter3d back" aria-hidden="true"><i class="top"></i><i class="front"></i></div>
     </section>
 
     <section class="shop" aria-label="Customers at the counter">
