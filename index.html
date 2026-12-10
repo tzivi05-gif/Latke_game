@@ -389,7 +389,7 @@ const meno={
     if(this.mode!=='input'||c<0)return;
     if(c===this.seq[this.i]){this.flash(c,.28);this.i++;
       if(this.i===this.seq.length){this.score=this.seq.length;this.mode='won';this.timer=1;this.sync();
-        [0,4,7].forEach((n,k)=>tone(NOTES[n]*2,.25,'sine',.08,0,.12+k*.07));float(W/2,this.L.cup-this.L.ch-80,'Round '+this.score+' ✓','#ffe27a')}}
+        [0,4,7].forEach((n,k)=>tone(NOTES[n]*2,.25,'sine',.08,0,.12+k*.07))}}
     else{this.wrong=c;this.lit=-1;this.mode='fail';this.timer=1.2;tone(150,.6,'sawtooth',.12,-60);float(this.cx(c),this.L.cup-this.L.ch-60,'Oops!','#ff9a8a')}
   },
   sync(){hud(this.score,'',this.seq.length>1?'Round '+this.seq.length:'')},
