@@ -527,6 +527,54 @@ kbd,.seat kbd,.opt kbd,.wide kbd{display:none!important}
   .st-head .hint{min-height:26px}
 }
 @media(min-width:701px){.belt{height:104px}.opt{min-height:58px}.order .tk svg{width:70px!important;height:70px!important}.shop{padding-top:22px}.coach{padding-top:8px}.floor{margin-top:8px}}
+
+/* ================= 3D depth =================
+   Floor in perspective, thick counters with a visible top, extruded machines,
+   buttons with real edges, a slab belt and soft contact shadows. */
+.floor{background:radial-gradient(80% 60% at 50% 0%,rgba(255,255,255,.55),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 30px,transparent 30px 60px),linear-gradient(180deg,#ffdbe7,#ffc2d6 70%,#f2a9c3)}
+/* back counter: marble top seen from above + wood front */
+.factory{padding-bottom:40px}
+.factory::after{height:40px;background:linear-gradient(180deg,#fdfbff 0,#ece6f7 12px,#d8cfe8 15px,#c48d5e 16px,#b07648 60%,#8d5934);box-shadow:inset 0 -6px 10px rgba(60,20,0,.35),0 14px 18px -6px rgba(80,30,0,.45)}
+.factory::before{content:"";position:absolute;left:-18px;right:-18px;bottom:24px;height:22px;background:linear-gradient(180deg,transparent,rgba(120,40,70,.18));pointer-events:none}
+/* belt as a solid slab */
+.belt{box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 10px 0 #15162b,0 12px 0 #0e0f1f,0 26px 30px -10px rgba(40,10,30,.6)}
+/* machines: chunky appliances */
+.station,.station.live{background:linear-gradient(90deg,rgba(255,255,255,.22),transparent 22%,transparent 72%,rgba(0,0,0,.16)),linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 40%,var(--cd))}
+.station{box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.12),0 10px 0 color-mix(in srgb,var(--cd) 70%,#000),0 26px 26px -10px rgba(60,20,40,.55)}
+.station.live{transform:translateY(-6px);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.12),0 10px 0 color-mix(in srgb,var(--cd) 70%,#000),0 0 0 4px #ffd45e,0 0 36px rgba(255,212,94,.6),0 32px 30px -10px rgba(60,20,40,.55)}
+.opt{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(42,33,96,.08),0 5px 0 #cdc5e6,0 9px 10px -4px rgba(0,0,0,.35)}
+.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 #fff,0 7px 0 #cdc5e6,0 12px 12px -4px rgba(0,0,0,.35)}
+.opt:not(:disabled):active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #cdc5e6,0 3px 4px -2px rgba(0,0,0,.3)}
+.opt.pick{box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 5px 0 #d08a00,0 9px 12px -4px rgba(200,120,0,.5)}
+.station .cbtn.gold,.station .cbtn.mint,.station .cbtn.toss{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(42,33,96,.08),0 7px 0 #cdc5e6,0 14px 14px -6px rgba(0,0,0,.4)}
+.station .cbtn:not(:disabled):active{transform:translateY(6px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #cdc5e6}
+/* floor in perspective */
+.shop{isolation:isolate;background:linear-gradient(180deg,rgba(60,25,10,.35),rgba(60,25,10,0) 45%)}
+.shop::before{display:block;content:"";position:absolute;z-index:-1;left:-250%;right:-250%;top:-400%;bottom:0;height:auto;-webkit-mask:none;mask:none;filter:none;
+  background:repeating-conic-gradient(#fdf3e6 0 25%,#e6cfb2 0 50%) 0 0/64px 64px;transform:perspective(380px) rotateX(52deg);transform-origin:50% 100%}
+/* front counter: thick, with a top surface */
+.shop::after{height:46px;background:linear-gradient(180deg,#fff7ec 0,#f3dcc0 12px,#e2b88d 14px,#d08f5a 15px,#bf7a45 55%,#9a5a2e),repeating-linear-gradient(90deg,transparent 0 118px,rgba(90,40,10,.25) 118px 121px);background-blend-mode:multiply;box-shadow:inset 0 -6px 10px rgba(60,20,0,.35),0 -10px 16px rgba(60,25,10,.25)}
+.seat,.seat.closed,.seat:not(.has){padding-bottom:46px}
+.hearts{bottom:13px}
+/* tickets & people pop off the scene */
+.order{box-shadow:inset 0 2px 0 #fff,0 6px 0 #d8d0f0,0 18px 22px -8px rgba(40,20,60,.45)!important}
+.seat.has.can .order{box-shadow:0 6px 0 #1f9e69,0 0 0 3px #3fcf95,0 0 26px rgba(63,207,149,.6)!important}
+.who svg{filter:drop-shadow(0 10px 6px rgba(60,25,10,.35))}
+.dn svg{filter:drop-shadow(0 14px 8px rgba(0,0,0,.55))}
+@media(max-width:700px){
+  .factory{padding-bottom:26px}.factory::after{height:26px;background:linear-gradient(180deg,#fdfbff 0,#ece6f7 8px,#d8cfe8 10px,#c48d5e 11px,#b07648 60%,#8d5934)}
+  .factory::before{left:-8px;right:-8px;bottom:14px;height:14px}
+  .belt{box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 7px 0 #15162b,0 18px 20px -8px rgba(40,10,30,.6)}
+  .station{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 0 color-mix(in srgb,var(--cd) 70%,#000),0 16px 16px -8px rgba(60,20,40,.55)}
+  .station.live{transform:translateY(-3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 6px 0 color-mix(in srgb,var(--cd) 70%,#000),0 0 0 3px #ffd45e,0 0 24px rgba(255,212,94,.6)}
+  .opt{box-shadow:inset 0 1px 0 #fff,0 3px 0 #cdc5e6,0 6px 6px -3px rgba(0,0,0,.3)}
+  .shop::before{background-size:44px 44px}
+  .shop::after{height:30px;background:linear-gradient(180deg,#fff7ec 0,#f3dcc0 8px,#e2b88d 9px,#d08f5a 10px,#bf7a45 55%,#9a5a2e)}
+  .seat,.seat.closed,.seat:not(.has){padding-bottom:30px}
+  .hearts{bottom:6px}
+  .order{box-shadow:inset 0 2px 0 #fff,0 4px 0 #d8d0f0,0 10px 14px -6px rgba(40,20,60,.45)!important}
+  .shop{padding-top:4px}.belt{height:64px}.floor{padding-top:26px}
+}
 </style>
 </head>
 <body>
