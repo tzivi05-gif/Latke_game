@@ -103,7 +103,7 @@ kbd{font:700 10px "Baloo 2",sans-serif}
 @keyframes bub{0%{transform:translateY(0) scale(.5);opacity:1}100%{transform:translateY(-24px) scale(1.15);opacity:0}}
 .mark{display:none}
 .lane{position:absolute;inset:0}
-.dn{position:absolute;left:50%;top:calc((var(--slot) + .5) * 20%);width:min(84%,100px);aspect-ratio:1;transform:translate(-50%,-52%);transition:top .55s cubic-bezier(.5,0,.4,1),opacity .35s,transform .35s;pointer-events:none}
+.dn{position:absolute;left:50%;top:calc((var(--slot) + .5) * 20%);width:min(84%,100px);aspect-ratio:1;transform:translate(-50%,-52%);transition:top var(--mv,.55s) cubic-bezier(.5,0,.4,1),opacity .35s,transform .35s;pointer-events:none}
 .dn .pic{width:100%;height:100%}
 .dn svg{width:100%;height:100%;display:block}
 .dn.pop svg{animation:pop .4s ease}
@@ -169,7 +169,7 @@ kbd{font:700 10px "Baloo 2",sans-serif}
 .panel>h2::after{right:-24px;border-radius:0 10px 10px 0;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
 .panel p{color:var(--mute);margin:0 0 16px;font-weight:600;font-size:16px}
 .panel .menorah{height:66px;margin:4px auto 12px;display:block;background:#1d2a6b radial-gradient(circle at 20% 30%,#fff 1px,transparent 1.5px) 0 0/26px 22px;border:3px solid var(--ink);border-radius:16px;padding:8px 18px;box-sizing:content-box}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 18px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 18px;text-align:center}
 .steps div{border:3px solid var(--ink);border-radius:16px;padding:9px 6px;font-size:13px;color:var(--mute);background:#f4f8ff;font-weight:600;line-height:1.25}
 .steps b{display:block;font:400 18px "Lilita One",sans-serif;color:var(--blue-d);margin-bottom:2px}
 .big{display:flex;width:100%;font-size:20px;min-height:58px;font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:.4px}
@@ -326,6 +326,20 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
 @media(max-width:860px){.order::after{display:none}}
 @media(max-width:560px){.logo{display:none}.st-head h3{font-size:13px}.panel>h2{font-size:16px}.pill b{font-size:14px}.score{font-size:46px}}
 
+.order.think{flex-direction:row;align-items:center;gap:10px;font-weight:800}
+.order.think b{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 22px Unbounded,sans-serif;color:#fff;background:linear-gradient(180deg,#ff8db5,#f0507f);box-shadow:0 6px 12px -4px rgba(240,80,127,.6);animation:bob 1.2s ease-in-out infinite}
+.order.think span{font-size:14px;color:var(--mute)}
+.shopUp{margin:4px 0 16px;text-align:left}
+.shopUp h3{font-size:15px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;color:#2a2160}
+.shopUp h3 small{font:700 13px Manrope,sans-serif;color:#e39a10}
+#ups{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.up{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px 12px;border:0;border-radius:16px;background:linear-gradient(180deg,#fff,#efebff);box-shadow:inset 0 2px 0 #fff,inset 0 -5px 10px rgba(90,70,190,.12),0 10px 18px -10px rgba(30,15,100,.5);transition:transform .1s}
+.up:not(:disabled):hover{transform:translateY(-2px)}
+.up b{font-size:14px}.up span{font-size:12px;color:var(--mute);font-weight:600}
+.up i{font-style:normal;font-weight:800;font-size:12.5px;margin-top:4px;padding:1px 9px;border-radius:99px;background:linear-gradient(180deg,#ffe58a,#ffb51c);color:#5a3a00}
+.up:disabled{opacity:.55;cursor:default}
+.up.own{opacity:1}.up.own i{background:linear-gradient(180deg,#7af2c0,#1fb67a);color:#fff}
+@media(max-width:860px){.order.think{flex-direction:column;gap:4px;text-align:center}.order.think span{font-size:11px}.order.think b{width:30px;height:30px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -385,7 +399,7 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
   <svg class="menorah" viewBox="0 0 120 60" aria-hidden="true" id="startMenorah"></svg>
   <h2>Sufganiyos Factory</h2>
   <p>Copy each order. Hit the goal. Light the next candle.</p>
-  <div class="steps"><div><b>1. Fry</b>Start a donut</div><div><b>2. Copy</b>Match the ticket</div><div><b>3. Give</b>Hand it over</div></div>
+  <div class="steps"><div><b>1. Order</b>Tap a customer</div><div><b>2. Fry</b>Start a donut</div><div><b>3. Copy</b>Match the ticket</div><div><b>4. Give</b>Hand it over</div></div>
   <button class="cbtn gold big" id="startBtn">Open the shop</button>
   <a class="cbtn ghost" href="index.html">Back to the arcade</a>
   <div class="lb" id="lbStart"></div>
@@ -404,6 +418,7 @@ h1,h2,h3,.logo,.pill b,.score,.steps b,.big,.coin,.lb li .s,.lb h3{font-family:U
   <div class="score" id="nCoins">0</div>
   <div class="facts" id="nFacts"></div>
   <p id="nNext"></p>
+  <div class="shopUp"><h3>Upgrade shop <small id="wallet"></small></h3><div id="ups"></div></div>
   <button class="cbtn gold big" id="nextBtn">Light the next candle</button>
 </div></div>
 
@@ -555,15 +570,22 @@ for(let st=1;st<=3;st++){
 }
 
 /* ---------- game state ---------- */
-const NIGHTS=8, NIGHT_TIME=80, FRY_TIME=1.3, MOVE_TIME=.55;
-const G={mode:'idle',night:1,total:0,coins:0,time:NIGHT_TIME,t:0,donuts:[],seats:[null,null,null],nextSpawn:0,streak:0,served:0,walkouts:0,mistakes:0,nightServed:0,id:1};
+const NIGHTS=8, NIGHT_TIME=80;
+const UPGRADES=[
+  {id:'fryer',name:'Turbo fryer',desc:'Fries twice as fast',price:30},
+  {id:'belt',name:'Speedy belt',desc:'Donuts roll faster',price:40},
+  {id:'music',name:'Chanukah music',desc:'Customers wait longer',price:50},
+  {id:'tips',name:'Tip jar',desc:'+3 coins every order',price:60}];
+const has=id=>G.up.includes(id);
+const fryTime=()=>has('fryer')?.65:1.3, moveTime=()=>has('belt')?.35:.55;
+const G={mode:'idle',up:[],spent:0,night:1,total:0,coins:0,time:NIGHT_TIME,t:0,donuts:[],seats:[null,null,null],nextSpawn:0,streak:0,served:0,walkouts:0,mistakes:0,nightServed:0,id:1};
 const goalFor=n=>35+(n-1)*13;
 const seatsFor=n=>n<3?2:3;
 const at=slot=>G.donuts.find(d=>d.slot===slot&&!d.dead);
 const arrived=d=>d&&G.t>=d.arrive;
 
 const hasDonut=c=>G.donuts.some(d=>d.for===c);
-const waiting=()=>G.seats.filter(c=>c&&!c.leaving&&!hasDonut(c)).sort((a,b)=>a.no-b.no);
+const waiting=()=>G.seats.filter(c=>c&&!c.leaving&&c.taken&&!hasDonut(c)).sort((a,b)=>a.no-b.no);
 function makeDonut(forC){
   const el=document.createElement('div');el.className='dn';el.style.setProperty('--slot','-0.8');
   const d={id:G.id++,slot:0,fry:0,icing:null,topping:null,filling:null,done:false,arrive:0,el,lastFry:-1,for:forC||null};
@@ -589,10 +611,15 @@ function give(){
   if(d.for&&!d.for.leaving&&G.seats[d.for.seat]===d.for)serve(d.for.seat);
   else{const b=$('#giveBtn');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 }
+function takeOrder(i){
+  const c=G.seats[i];if(!c||c.taken)return;
+  c.taken=true;c.patience=Math.min(1,c.patience+.15);paintSeat(i);tone(880,.08,'triangle',.1);tone(1175,.1,'triangle',.08,0,.06);lastUI='';
+}
 function onSeat(i){
   if(G.mode!=='run')return;
   const c=G.seats[i],d=at(4);
   if(!c||c.leaving)return;
+  if(!c.taken)return takeOrder(i);
   if(d&&arrived(d))return serve(i);
   if(!hasDonut(c)&&!at(0))return fry(c);
   say(i,hasDonut(c)?'Coming!':'Fryer is busy',true);
@@ -613,8 +640,8 @@ function newCustomer(seat){
   const used=G.seats.filter(Boolean).map(c=>c.name);
   const name=pick(NAMES.filter(n=>!used.includes(n)));
   const look={skin:pick(SKIN),hair:pick(HAIR),shirt:pick(SHIRT),long:Math.random()<.45,hat:pick(['none','kippah','beanie','none']),hatC:pick(['#1d4fd8','#ffffff','#e2504c','#4fbf8a','#f6c744'])};
-  const wait=Math.max(24,58-G.night*4);
-  G.orderNo=(G.orderNo||100)+1;const c={no:G.orderNo,name,look,order:newOrder(G.night),patience:1,rate:1/wait,mood:0,leaving:false,seat};
+  const wait=Math.max(24,58-G.night*4)*(has('music')?1.3:1);
+  G.orderNo=(G.orderNo||100)+1;const c={no:G.orderNo,name,look,order:newOrder(G.night),patience:1,rate:1/wait,mood:0,leaving:false,seat,taken:false};
   G.seats[seat]=c;paintSeat(seat);sfx.bell();
 }
 function moodOf(p){return p>.66?0:p>.4?1:p>.18?2:3}
@@ -623,6 +650,9 @@ function paintSeat(i){
   el.classList.toggle('has',!!c);el.classList.toggle('closed',!c&&i>=seatsFor(G.night));
   if(!c){el.innerHTML=i>=seatsFor(G.night)?'<div class="empty">Opens night 3</div>':'<div class="empty">Next customer…</div>';el.setAttribute('aria-label','Empty seat');return}
   const o=c.order;
+  if(!c.taken){
+    el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div><div class="order think"><b>?</b><span>Tap to take my order</span></div></div><div class="hearts"></div>`;
+    el.setAttribute('aria-label',`${c.name} is ready to order`);c.hc=-1;paintPatience(i);return}
   el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div>
     <div class="order"><div class="no"><span>No. ${c.no}</span><span>1 x sufganiya</span></div>${donutSVG({...o,fry:1})}<ul><li><span>Icing:</span> ${nameOf(ICING,o.icing)}</li><li><span>Top:</span> ${nameOf(TOPPING,o.topping)}</li><li><span>Fill:</span> ${nameOf(FILLING,o.filling)}</li></ul></div></div>
     <div class="hearts"></div>`;
@@ -653,13 +683,14 @@ function serve(i){
   if(G.mode!=='run')return;
   const c=G.seats[i],d=at(4),seatEl=$$('.seat')[i];
   if(!c||c.leaving)return;
+  if(!c.taken){takeOrder(i);return}
   if(!d||!arrived(d)){seatEl.classList.remove('shake');void seatEl.offsetWidth;seatEl.classList.add('shake');say(i,'Not ready yet');return}
   const o=c.order, match=d.icing===o.icing&&d.topping===o.topping&&d.filling===o.filling;
   removeDonut(d,'gone');
   if(match){
     G.streak++;G.served++;G.nightServed++;
     const price=6+(o.topping!=='none'?2:0)+(o.filling!=='none'?3:0);
-    const tip=Math.round(c.patience*5)+Math.min(5,Math.max(0,G.streak-1));
+    const tip=Math.round(c.patience*5)+Math.min(5,Math.max(0,G.streak-1))+(has('tips')?3:0);
     const pay=price+tip;G.coins+=pay;
     c.mood=0;paintSeat(i);coinPop(i,pay);sparkle(i);say(i,G.streak>2?`${G.streak} in a row!`:pick(['Geshmak!','Mamash perfect!','Yasher koach!','A freilichen Chanukah!']),true);sfx.ok();
     customerLeaves(i,true);paintHud();
@@ -721,9 +752,12 @@ function coachText(){
     if(!c)return`Pick ${f==='icing'?'an':'a'} ${FIELD_WORD[f]}`;
     const want=STATIONS[s].opts.find(o=>o.id===c.order[f]).name;
     return G.night===1?`${esc(c.name)} wants <b>${want}</b>. Tap it.`:`Pick the ${FIELD_WORD[f]} on ${esc(c.name)}'s ticket`}}
+  const nt=G.seats.filter(c=>c&&!c.leaving&&!c.taken).sort((a,b)=>a.no-b.no)[0];
+  if(nt&&!G.donuts.some(d=>d.for))return`Tap <b>${esc(nt.name)}</b> to take the order`;
   const f=at(0);if(f&&f.fry<1)return'Frying…';
   const w=waiting()[0];
   if(w&&!at(0))return`Tap <b>Fry for ${esc(w.name)}</b>`;
+  if(nt)return`Tap <b>${esc(nt.name)}</b> to take the order`;
   if(!G.seats.some(Boolean))return'Waiting for customers…';
   if(G.donuts.length)return'Rolling…';
   return'All orders are cooking';
@@ -735,12 +769,12 @@ function update(dt){
   G.t+=dt;G.time-=dt;
   // fryer
   const f=at(0);
-  if(f&&f.fry<1){f.fry=Math.min(1,f.fry+dt/FRY_TIME);const q=Math.round(f.fry*10);if(q!==f.lastFry){f.lastFry=q;redraw(f)}
+  if(f&&f.fry<1){f.fry=Math.min(1,f.fry+dt/fryTime());const q=Math.round(f.fry*10);if(q!==f.lastFry){f.lastFry=q;redraw(f)}
     if(f.fry>=1){f.done=true;$('#vat').classList.remove('hot');redraw(f,true)}}
   // belt: move finished donuts down when the next spot is clear (bottom first)
   for(let s=3;s>=0;s--){
     const d=at(s);
-    if(d&&d.done&&arrived(d)&&!at(s+1)){d.slot=s+1;d.done=s+1===4;d.arrive=G.t+MOVE_TIME;d.el.style.setProperty('--slot',String(d.slot));sfx.move()}
+    if(d&&d.done&&arrived(d)&&!at(s+1)){d.slot=s+1;d.done=s+1===4;d.arrive=G.t+moveTime();d.el.style.setProperty('--mv',moveTime()+'s');d.el.style.setProperty('--slot',String(d.slot));sfx.move()}
   }
   // spare donuts go to whoever has waited longest (furthest-along donut first)
   for(const d of G.donuts.filter(d=>!d.for).sort((a,b)=>b.slot-a.slot)){const w=waiting()[0];if(!w)break;d.for=w;paintTag(d);lastUI=''}
@@ -776,7 +810,14 @@ function startNight(){
   [0,1,2].forEach(paintSeat);paintMenorahs(G.night);paintHud();ov(null);lastUI='';
   tone(523,.1,'triangle');tone(784,.14,'triangle',.12,0,.08);
 }
-function newGame(){Object.assign(G,{night:1,total:0,served:0,walkouts:0,mistakes:0});startNight()}
+function newGame(){Object.assign(G,{night:1,total:0,spent:0,up:[],served:0,walkouts:0,mistakes:0});startNight()}
+function paintShop(){
+  const wallet=G.total-G.spent;$('#wallet').textContent=`Wallet: ${wallet} coins`;
+  $('#ups').innerHTML=UPGRADES.map(u=>{const own=has(u.id),ok=!own&&wallet>=u.price;
+    return`<button class="up${own?' own':''}" data-up="${u.id}" ${ok?'':'disabled'}><b>${u.name}</b><span>${u.desc}</span><i>${own?'Owned':u.price+' coins'}</i></button>`}).join('');
+  $$('#ups .up').forEach(b=>b.onclick=()=>{const u=UPGRADES.find(x=>x.id===b.dataset.up);if(has(u.id)||G.total-G.spent<u.price)return;
+    G.spent+=u.price;G.up.push(u.id);[660,880,1175].forEach((f,i)=>tone(f,.1,'triangle',.1,0,i*.06));paintShop()});
+}
 function endNight(){
   G.mode='between';G.total+=G.coins;
   const goal=goalFor(G.night), passed=G.coins>=goal;
@@ -788,7 +829,7 @@ function endNight(){
     $('#nCoins').textContent=G.coins;
     $('#nFacts').innerHTML=`<span>Goal <b>${goal}</b></span><span>Served <b>${G.nightServed}</b></span><span>Total <b>${G.total}</b></span>`;
     $('#nNext').textContent=`Night ${G.night+1} goal: ${goalFor(G.night+1)}.`+(G.night+1===2?' Now with fillings. No more hints!':G.night+1===3?' A third seat opens.':' Less patience.');
-    ov('ovNight');$('#nextBtn').focus();[523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.1,0,i*.1));
+    paintShop();ov('ovNight');$('#nextBtn').focus();[523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.1,0,i*.1));
   },700);
 }
 $('#nextBtn').onclick=()=>{G.night++;startNight()};
