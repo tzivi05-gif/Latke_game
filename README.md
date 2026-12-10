@@ -27,3 +27,9 @@ Mouse, touch and keyboard. Best scores are saved in the browser.
 - `POST /api/scores` with `{"game":"sufganiyah","name":"Noa","score":120,"night":3}` – save a score; returns your rank and the new top 10
 
 Run the tests with `npm test`.
+
+## Deploy to Render
+
+The repo includes `render.yaml`. In Render: **New → Blueprint**, pick this repo, and click **Apply**. Or create a **Web Service** by hand with build command `npm install` and start command `npm start`.
+
+On Render's free plan the disk is wiped on every restart and redeploy, so the leaderboard resets. To keep scores, use a paid instance, add a **Disk** (for example mounted at `/var/data`) and set the environment variable `DATA_FILE=/var/data/scores.json`.

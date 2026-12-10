@@ -30,7 +30,7 @@ function cleanName(raw) {
   return s || 'Anonymous';
 }
 
-function createApp({ dataFile = path.join(ROOT, 'data', 'scores.json') } = {}) {
+function createApp({ dataFile = process.env.DATA_FILE || path.join(ROOT, 'data', 'scores.json') } = {}) {
   let board = {};
   try {
     board = JSON.parse(fs.readFileSync(dataFile, 'utf8')) || {};
