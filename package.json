@@ -1,0 +1,14 @@
+{
+  "name": "festival-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hanukkah mini-games with a small leaderboard server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

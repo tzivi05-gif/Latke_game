@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Festival Arcade</title>
-<meta name="claude:search" content="A small arcade of three Hanukkah-themed browser games with a home screen to pick from. Latke Catch is a falling-object catching game with a frying pan, Gelt Tower is a timing game where you stack sliding gold coins, and Menorah Memory is a follow-the-sequence memory game with candles. Deep blue night sky, gold accents, rounded playful lettering, sound effects and best scores.">
+<meta name="claude:search" content="A small arcade of four Hanukkah-themed browser games with a home screen to pick from. Latke Catch is a falling-object catching game with a frying pan, Gelt Tower is a timing game where you stack sliding gold coins, and Menorah Memory is a follow-the-sequence memory game with candles, and Sufganiyah Factory is a donut-shop order game with a conveyor belt. Deep blue night sky, gold accents, rounded playful lettering, sound effects and best scores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
 .lede{color:var(--mute);margin:6px 0 0;font-size:17px;max-width:60ch}
 .icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
 .icon-btn svg{width:22px;height:22px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,26px);margin-top:clamp(18px,3vw,32px)}
-.card{position:relative;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));overflow:hidden;padding:0;transition:transform .18s ease,box-shadow .18s ease,border-color .18s;box-shadow:0 10px 30px rgba(3,10,40,.35)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,26px);margin-top:clamp(18px,3vw,32px)}
+.card{position:relative;text-align:left;color:inherit;text-decoration:none;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));overflow:hidden;padding:0;transition:transform .18s ease,box-shadow .18s ease,border-color .18s;box-shadow:0 10px 30px rgba(3,10,40,.35)}
 .card:hover{transform:translateY(-4px);border-color:rgba(246,199,68,.6);box-shadow:0 18px 40px rgba(3,10,40,.5)}
 .art{aspect-ratio:10/7;background:radial-gradient(90% 90% at 50% 20%,#2f63ea,#10297c);display:grid;place-items:center;border-bottom:1px solid var(--line)}
 .art svg{width:86%;height:86%}
@@ -68,7 +68,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
 .score{font-family:Fredoka,sans-serif;font-size:72px;font-weight:700;color:var(--gold);line-height:1;margin:4px 0}
 .ribbon{display:inline-block;background:var(--flame);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:8px}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:16/8}.hud h3{font-size:17px}.stat b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.card,.panel{transition:none;animation:none}}
 </style>
@@ -82,7 +82,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z" fill="#ff8a2a"/><path d="M24 12c3 4 3.6 6 3.6 8a3.6 3.6 0 0 1-7.2 0c0-2 .6-4 3.6-8z" fill="#ffe27a"/><rect x="19" y="27" width="10" height="17" rx="2" fill="#f5f7ff"/></svg>
         <h1>Festival Arcade</h1>
       </div>
-      <p class="lede">Three quick Hanukkah games. Pick one, beat your best, and pass the latkes.</p>
+      <p class="lede">Four quick Hanukkah games. Pick one, beat your best, and pass the latkes.</p>
     </div>
     <button class="icon-btn mute" aria-label="Toggle sound"></button>
   </div>
@@ -100,8 +100,12 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wr
       <div class="art"><svg viewBox="0 0 200 140" aria-hidden="true"><defs><radialGradient id="fl"><stop offset="0" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="#f6c744" stroke-width="4"><path d="M100 80v38"/><path d="M84 80a16 16 0 0 0 32 0M70 80a30 30 0 0 0 60 0M56 80a44 44 0 0 0 88 0M42 80a58 58 0 0 0 116 0"/></g><path d="M82 128h36l-6-10h-24z" fill="#f6c744"/><g id="cd"><rect x="38" y="56" width="8" height="24" rx="1.5" fill="#cfe0ff"/><circle cx="42" cy="48" r="9" fill="url(#fl)"/><path d="M42 41c3 4 3.5 6 3.5 7.5a3.5 3.5 0 0 1-7 0c0-1.5.5-3.5 3.5-7.5z" fill="#ffb03a"/></g><use href="#cd" x="14"/><use href="#cd" x="28"/><use href="#cd" x="42"/><use href="#cd" x="58" y="-14"/><g opacity=".4"><use href="#cd" x="74"/><use href="#cd" x="88"/><use href="#cd" x="102"/><use href="#cd" x="116"/></g></svg></div>
       <div class="body"><h2>Menorah Memory</h2><p>Watch the candles light in order, then repeat the pattern. One more flame every round.</p><div class="row"><span class="best">Best <b data-best="meno">0</b></span><span class="play">Play</span></div></div>
     </button>
+    <a class="card" href="sufganiyah.html">
+      <div class="art"><svg viewBox="0 0 200 140" aria-hidden="true"><rect x="138" y="0" width="34" height="140" rx="6" fill="#1b2033"/><path d="M142 0v140M168 0v140" stroke="#6f7ea8" stroke-width="4"/><g stroke="#2c3249" stroke-width="5"><path d="M146 20h18M146 50h18M146 80h18M146 110h18"/></g><g transform="translate(118 62) scale(.76)"><ellipse cx="50" cy="90" rx="33" ry="5" fill="#000" opacity=".22"/><ellipse cx="50" cy="58" rx="41" ry="31" fill="#94541a"/><ellipse cx="50" cy="55" rx="39" ry="29" fill="#d68f35"/><path d="M12 62Q50 78 88 62Q87 70 81 74Q50 86 19 74Q13 70 12 62Z" fill="#f8e7bd" opacity=".8"/><path d="M13 52C13 32 30 26 50 26C70 26 87 32 87 52C84 58 80 58 78 54C76 62 70 63 68 55C65 60 60 60 58 56C55 64 48 64 46 56C43 60 38 60 36 55C33 62 26 62 24 54C21 58 15 58 13 52Z" fill="#2f6df0"/><g fill="#fff" stroke="#1d4fd8" stroke-width="1.3"><path d="M34 34.5L39.6 44.2L28.4 44.2Z M34 47.5L39.6 37.8L28.4 37.8Z"/><path d="M56 27.5L61.6 37.2L50.4 37.2Z M56 40.5L61.6 30.8L50.4 30.8Z"/></g><path d="M77 55C89 50 97 58 93 67C91 73 87 72 87 80C87 85 81 85 81 80C81 74 76 71 75 64Z" fill="#d81f3c"/></g><g transform="translate(20 20)"><rect width="92" height="64" rx="12" fill="#fffaf0"/><path d="M92 26l12 6-12 6z" fill="#fffaf0"/><g fill="#2a2050" font-family="Nunito,sans-serif" font-weight="800" font-size="11"><text x="10" y="20">Blue glaze</text><text x="10" y="36">Stars</text><text x="10" y="52">Jelly</text></g></g></svg></div>
+      <div class="body"><h2>Sufganiyah Factory</h2><p>Donuts roll down the belt past icing, toppings and filling. Copy each order before the customer gives up.</p><div class="row"><span class="best">Best <b data-best="sufganiyah">0</b></span><span class="play">Play</span></div></div>
+    </a>
   </div>
-  <p class="foot">Best scores are saved on this device. Works with mouse, touch or keyboard.</p>
+  <p class="foot">Best scores are saved on this device. Works with mouse, touch or keyboard. Run <code>npm start</code> for the shared Sufganiyah Factory leaderboard.</p>
 </section>
 
 <section id="play" class="screen">
@@ -376,7 +380,7 @@ function pause(){if(state!=='run')return;state='paused';ov('ovPause');$('#resume
 function resume(){if(state!=='paused')return;state='run';ov(null);last=performance.now()}
 function home(){clearTimeout(overTimer);state='idle';game=null;ov(null);show('home');paintBest()}
 
-$$('.card').forEach(c=>c.onclick=()=>open(c.dataset.game));
+$$('.card[data-game]').forEach(c=>c.onclick=()=>open(c.dataset.game));
 $$('[data-home]').forEach(b=>b.onclick=home);
 $('#startBtn').onclick=begin;$('#againBtn').onclick=begin;$('#restartBtn').onclick=begin;
 $('#resumeBtn').onclick=resume;$('#pauseBtn').onclick=()=>state==='paused'?resume():pause();

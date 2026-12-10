@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sufganiyah Factory</title>
+<meta name="claude:search" content="A Hanukkah donut-shop game. Sufganiyot ride down a conveyor belt past an icing station, a toppings station and a filling station; you copy each customer's order and serve it before they lose patience. Eight nights, a menorah that lights as you go, and a shared leaderboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#1638a8;--deep:#0b1f63;--ink:#f5f7ff;--mute:#b9c6f2;--gold:#f6c744;--gold2:#c98a12;--flame:#ff8a2a;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--good:#4fd18b;--bad:#ff5a6a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#2c5be0 0%,var(--blue) 35%,var(--deep) 100%) fixed;color:var(--ink);font:15px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+.app{display:flex;flex-direction:column;min-height:100dvh}
+
+/* HUD */
+.hud{display:flex;align-items:center;gap:12px;padding:max(env(safe-area-inset-top),10px) max(2.5vw,12px) 10px;background:rgba(6,18,64,.6);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;text-decoration:none;color:inherit}
+.icon-btn svg{width:22px;height:22px}
+.hud h1{font-size:21px;font-weight:600;white-space:nowrap}
+.menorah{height:38px;width:auto;flex:none}
+.grow{flex:1}
+.stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.stat small{font-size:12px;color:var(--mute)}
+.stat b{font-family:Fredoka,sans-serif;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat b span{font-size:14px;color:var(--mute)}
+.clock{width:120px;display:flex;flex-direction:column;gap:4px}
+.clock small{font-size:12px;color:var(--mute)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--flame),var(--gold));border-radius:inherit;transform-origin:left}
+
+/* floor */
+.floor{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(12px,2vw,24px);padding:clamp(10px,2vw,22px);max-width:1280px;width:100%;margin:0 auto}
+.factory{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,12vw,140px);grid-template-rows:repeat(5,minmax(92px,1fr));column-gap:14px;position:relative}
+.station{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:9px 12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));margin:4px 0;position:relative;transition:border-color .2s,background .2s,box-shadow .2s}
+.station::after{content:"";position:absolute;right:-15px;top:50%;width:15px;height:14px;margin-top:-7px;background:linear-gradient(180deg,#8d9bc4,#4b5679);border-radius:0 4px 4px 0}
+.station.live{border-color:rgba(246,199,68,.8);background:linear-gradient(180deg,rgba(246,199,68,.2),rgba(246,199,68,.06));box-shadow:0 0 0 3px rgba(246,199,68,.15)}
+.st-head{display:flex;align-items:center;gap:8px}
+.st-head h3{font-size:16px;font-weight:600}
+.st-head .num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font:700 12px Fredoka,sans-serif;flex:none}
+.station.live .num{background:var(--gold);color:#3a2500}
+.st-head .hint{margin-left:auto;font-size:12.5px;color:var(--mute);text-align:right}
+.station.live .hint{color:#ffe7a3}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opt{position:relative;display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(6,18,64,.45);font-weight:700;font-size:13px;line-height:1.1;text-align:left;transition:transform .1s,background .15s}
+.opt svg{width:22px;height:22px;flex:none}
+.opt:not(:disabled):hover{background:rgba(246,199,68,.22);border-color:rgba(246,199,68,.6)}
+.opt:not(:disabled):active{transform:scale(.96)}
+.opt:disabled{opacity:.42;cursor:default}
+.opt kbd,.wide kbd{position:absolute;top:3px;right:5px;font:700 10px Nunito,sans-serif;color:var(--mute);opacity:.8}
+.wide{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;border:0;background:var(--gold);color:#3a2500;font-weight:800;box-shadow:0 3px 0 var(--gold2);padding:0 26px}
+.wide:disabled{opacity:.45;cursor:default;box-shadow:none}
+.wide:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2)}
+.wide.ghosty{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.wide kbd{color:inherit;opacity:.6}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+
+/* belt */
+.belt{grid-column:2;grid-row:1/-1;position:relative;border-radius:18px;background:#1b2033;border:3px solid #6f7ea8;box-shadow:inset 0 0 0 4px #2b3350,0 10px 28px rgba(0,0,0,.35);overflow:hidden}
+.belt::before{content:"";position:absolute;inset:0 10px;background:repeating-linear-gradient(180deg,#2c3249 0 18px,#232839 18px 36px);background-size:100% 36px}
+.belt.moving::before{animation:roll .55s linear infinite}
+@keyframes roll{to{background-position:0 36px}}
+.belt .rail{position:absolute;top:0;bottom:0;width:10px;background:repeating-linear-gradient(180deg,#9aa6c9 0 6px,#5c6788 6px 12px)}
+.belt .rail.l{left:0}.belt .rail.r{right:0}
+.vat{position:absolute;left:8px;right:8px;top:3%;height:14%;border-radius:12px;background:radial-gradient(ellipse at 50% 40%,#f1b23c,#b86d12 70%,#6b3d08);box-shadow:inset 0 0 0 3px #4b5679}
+.vat i{position:absolute;bottom:14%;width:7px;height:7px;border-radius:50%;background:#ffe6a0;opacity:0}
+.vat.hot i{animation:bub 0.9s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0) scale(.5);opacity:.9}100%{transform:translateY(-26px) scale(1.2);opacity:0}}
+.mark{position:absolute;left:12px;right:12px;height:2px;background:rgba(246,199,68,.25)}
+.lane{position:absolute;inset:0}
+.dn{position:absolute;left:50%;top:calc((var(--slot) + .5) * 20%);width:min(86%,96px);aspect-ratio:1;transform:translate(-50%,-52%);transition:top .55s cubic-bezier(.5,0,.4,1),opacity .35s,transform .35s;pointer-events:none}
+.dn svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.dn.pop svg{animation:pop .35s ease}
+.dn.gone{opacity:0;transform:translate(-50%,-52%) scale(.4)}
+.dn.trash{opacity:0;transform:translate(-50%,60%) rotate(40deg) scale(.6)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18,.86)}70%{transform:scale(.94,1.06)}100%{transform:scale(1)}}
+
+/* shop */
+.shop{display:flex;flex-direction:column;gap:12px}
+.shop h2{font-size:22px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.shop h2 small{font:600 14px Nunito,sans-serif;color:var(--mute)}
+.seats{display:flex;flex-direction:column;gap:12px;flex:1}
+.seat{flex:1;min-height:132px;position:relative;border-radius:20px;border:1px dashed rgba(255,255,255,.2);background:rgba(6,18,64,.3);display:flex;align-items:stretch;padding:0;text-align:left;overflow:hidden;transition:border-color .2s,background .2s}
+.seat.has{border-style:solid;border-color:var(--line);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04))}
+.seat.has.can{border-color:rgba(79,209,139,.8);box-shadow:0 0 0 3px rgba(79,209,139,.18)}
+.seat.has.can:hover{background:rgba(79,209,139,.14)}
+.seat .empty{margin:auto;color:var(--mute);font-size:14px;text-align:center;padding:10px}
+.seat.closed .empty{opacity:.6}
+.cust{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;animation:walkin .45s ease}
+.cust.leave{animation:walkout .5s ease forwards}
+@keyframes walkin{from{transform:translateX(40px);opacity:0}}
+@keyframes walkout{to{transform:translateX(60px);opacity:0}}
+.who{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:76px}
+.who svg{width:70px;height:70px}
+.who b{font:600 14px Fredoka,sans-serif}
+.order{flex:1;display:flex;align-items:center;gap:10px;background:#fffaf0;color:#2a2050;border-radius:16px;padding:8px 10px;position:relative}
+.order::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fffaf0}
+.order svg{width:62px;height:62px;flex:none}
+.order ul{list-style:none;margin:0;padding:0;font-size:13px;font-weight:800;line-height:1.35}
+.order li span{color:#7a6f99;font-weight:700}
+.patience{position:absolute;left:12px;right:12px;bottom:7px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.patience i{display:block;height:100%;background:var(--good);border-radius:inherit;transition:background .3s}
+.seat kbd{position:absolute;top:6px;right:9px;font:700 10px Nunito,sans-serif;color:var(--mute)}
+.say{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:700 13px Fredoka,sans-serif;background:var(--bad);color:#fff;padding:3px 10px;border-radius:99px;white-space:nowrap;animation:fadeup 1.4s ease forwards;pointer-events:none;z-index:2}
+.say.good{background:var(--good);color:#063a1d}
+.coin{position:absolute;right:20px;top:30%;font:700 26px Fredoka,sans-serif;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:fadeup 1.2s ease forwards;pointer-events:none;z-index:2}
+@keyframes fadeup{0%{opacity:0;transform:translate(-50%,8px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+.coin{animation-name:coinup}
+@keyframes coinup{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.tip{font-size:13px;color:var(--mute);margin:0}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(4,12,45,.62);backdrop-filter:blur(4px);overflow:auto}
+.ov.on{display:grid}
+.panel{width:min(480px,100%);background:linear-gradient(180deg,#1d46c8,#0f2a85);border:1px solid rgba(246,199,68,.45);border-radius:24px;padding:26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:popin .25s ease}
+@keyframes popin{from{transform:scale(.92);opacity:0}}
+.panel h2{font-size:34px;font-weight:700;margin-bottom:8px}
+.panel p{color:var(--mute);margin:0 0 16px}
+.panel .menorah{height:64px;margin:4px auto 10px;display:block}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 18px;text-align:center}
+.steps div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 6px;font-size:13px;color:var(--mute)}
+.steps b{display:block;font:600 15px Fredoka,sans-serif;color:var(--ink);margin-bottom:2px}
+.big{display:block;width:100%;background:var(--gold);color:#3a2500;border:0;border-radius:16px;padding:13px;font-weight:800;font-size:18px;min-height:52px;box-shadow:0 4px 0 var(--gold2);text-decoration:none}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
+.ghost{display:block;width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);border-radius:16px;padding:12px;font-weight:700;min-height:48px;text-decoration:none;color:inherit}
+.score{font-family:Fredoka,sans-serif;font-size:68px;font-weight:700;color:var(--gold);line-height:1;margin:2px 0 6px}
+.facts{display:flex;justify-content:center;gap:18px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.facts b{color:var(--ink)}
+.ribbon{display:inline-block;background:var(--flame);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:8px}
+.lb{margin:14px 0 4px;text-align:left;background:rgba(4,12,45,.35);border-radius:16px;padding:12px 14px}
+.lb h3{font-size:16px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.lb h3 small{font:600 12px Nunito,sans-serif;color:var(--mute)}
+.lb ol{margin:0;padding:0;list-style:none;font-size:14px}
+.lb li{display:flex;gap:10px;padding:4px 6px;border-radius:8px}
+.lb li .r{width:22px;color:var(--mute);font-weight:800}
+.lb li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li .s{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.lb li.me{background:rgba(246,199,68,.2)}
+.lb .msg{color:var(--mute);font-size:13px;margin:0}
+.submit{display:flex;gap:8px;margin-top:4px}
+.submit input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(4,12,45,.5);padding:0 12px}
+.submit button{min-height:46px;border-radius:12px;border:0;background:var(--gold);color:#3a2500;font-weight:800;padding:0 16px}
+.submit button:disabled{opacity:.5}
+
+@media(hover:none){kbd{display:none}}
+@media(max-width:860px){
+  .floor{grid-template-columns:minmax(0,1fr)}
+  .shop{order:2}
+  .seats{flex-direction:row;gap:8px}
+  .seat{min-height:0}
+  .cust{flex-direction:column;gap:6px;padding:8px 6px 16px}
+  .who{width:auto;flex-direction:row;gap:6px}.who svg{width:40px;height:40px}
+  .order{flex-direction:column;gap:4px;padding:6px;width:100%}
+  .order::before{left:50%;top:-8px;margin:0 0 0 -8px;border:8px solid transparent;border-top:0;border-bottom-color:#fffaf0}
+  .order svg{width:52px;height:52px}
+  .order ul{font-size:11.5px;text-align:center}.order li span{display:none}
+  .hud h1{display:none}
+  .shop{gap:6px;position:sticky;bottom:0;z-index:4;margin:0 calc(-1*clamp(10px,2vw,22px)) calc(-1*clamp(10px,2vw,22px));padding:8px clamp(10px,2vw,22px) max(env(safe-area-inset-bottom),10px);background:rgba(8,24,84,.94);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+  .shop h2{display:none}
+  .floor{gap:10px;padding-top:8px}
+  .tip{display:none}
+}
+@media(max-width:560px){
+  .hud{gap:8px}.hide-s{display:none}.clock{width:70px}.menorah{height:30px}.stat b{font-size:19px}
+  .factory{grid-template-rows:repeat(5,minmax(84px,auto));column-gap:12px}
+  .station{margin:3px 0}
+  .station{padding:7px 8px;gap:5px}
+  .st-head h3{font-size:14px}.st-head .hint{display:none}
+  .opt{flex-direction:column;justify-content:center;gap:2px;font-size:10.5px;padding:4px 2px;text-align:center;min-height:46px}
+  .opts{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <a class="icon-btn" href="index.html" aria-label="Back to the arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1>Sufganiyah Factory</h1>
+    <svg class="menorah" id="hudMenorah" viewBox="0 0 120 60" aria-hidden="true"></svg>
+    <div class="grow"></div>
+    <div class="stat"><small>Night</small><b id="night">1<span>/8</span></b></div>
+    <div class="clock"><small id="timeTxt">Time</small><div class="bar"><i id="timeBar"></i></div></div>
+    <div class="stat"><small>Coins<span class="hide-s"> / goal</span></small><b id="coins">0<span>/35</span></b></div>
+    <button class="icon-btn" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button class="icon-btn" id="muteBtn" aria-label="Toggle sound"></button>
+  </header>
+
+  <main class="floor">
+    <section class="factory" aria-label="Donut conveyor belt">
+      <div class="station" data-st="0">
+        <div class="st-head"><span class="num">1</span><h3>Fryer</h3><span class="hint" id="hint0">Drop in some dough</span></div>
+        <button class="wide" id="fryBtn">Fry a donut <kbd>Space</kbd></button>
+      </div>
+      <div class="station" data-st="1">
+        <div class="st-head"><span class="num">2</span><h3>Icing</h3><span class="hint" id="hint1"></span></div>
+        <div class="opts" id="opts1"></div>
+      </div>
+      <div class="station" data-st="2">
+        <div class="st-head"><span class="num">3</span><h3>Toppings</h3><span class="hint" id="hint2"></span></div>
+        <div class="opts" id="opts2"></div>
+      </div>
+      <div class="station" data-st="3">
+        <div class="st-head"><span class="num">4</span><h3>Filling</h3><span class="hint" id="hint3"></span></div>
+        <div class="opts" id="opts3"></div>
+      </div>
+      <div class="station" data-st="4">
+        <div class="st-head"><span class="num">5</span><h3>Ready to serve</h3><span class="hint" id="hint4"></span></div>
+        <div class="row2"><button class="wide ghosty" id="trashBtn">Toss it <kbd>T</kbd></button></div>
+      </div>
+      <div class="belt" id="belt">
+        <span class="rail l"></span><span class="rail r"></span>
+        <div class="vat" id="vat"><i style="left:22%"></i><i style="left:48%;animation-delay:.3s"></i><i style="left:72%;animation-delay:.6s"></i></div>
+        <span class="mark" style="top:40%"></span><span class="mark" style="top:60%"></span><span class="mark" style="top:80%"></span>
+        <div class="lane" id="lane"></div>
+      </div>
+    </section>
+
+    <section class="shop" aria-label="Customers">
+      <h2>Counter <small id="seatNote">Tap a customer to hand over the ready donut</small></h2>
+      <div class="seats" id="seats"></div>
+      <p class="tip">Keys: Space fry · 1–4 icing · Q W E R toppings · A S D F filling · J K L serve · T toss · P pause</p>
+    </section>
+  </main>
+</div>
+
+<div class="ov on" id="ovStart"><div class="panel">
+  <svg class="menorah" viewBox="0 0 120 60" aria-hidden="true" id="startMenorah"></svg>
+  <h2>Sufganiyah Factory</h2>
+  <p>Eight nights of Hanukkah, one busy donut shop. Copy each customer's order exactly and hit the night's coin goal to light the next candle.</p>
+  <div class="steps"><div><b>Fry</b>Drop dough in the fryer</div><div><b>Decorate</b>Pick icing, topping and filling as it rolls down</div><div><b>Serve</b>Tap the customer it matches</div></div>
+  <button class="big" id="startBtn">Open the shop</button>
+  <a class="ghost" href="index.html">Back to the arcade</a>
+  <div class="lb" id="lbStart"></div>
+</div></div>
+
+<div class="ov" id="ovPause"><div class="panel">
+  <h2>Paused</h2><p>The oil stays hot. The customers will wait.</p>
+  <button class="big" id="resumeBtn">Resume</button>
+  <button class="ghost" id="restartBtn">Start over</button>
+  <a class="ghost" href="index.html">Quit to the arcade</a>
+</div></div>
+
+<div class="ov" id="ovNight"><div class="panel">
+  <svg class="menorah" viewBox="0 0 120 60" aria-hidden="true" id="nightMenorah"></svg>
+  <h2 id="nTitle">Night 1 done!</h2>
+  <div class="score" id="nCoins">0</div>
+  <div class="facts" id="nFacts"></div>
+  <p id="nNext"></p>
+  <button class="big" id="nextBtn">Light the next candle</button>
+</div></div>
+
+<div class="ov" id="ovOver"><div class="panel">
+  <div id="oRibbon"></div>
+  <h2 id="oTitle">Shop closed</h2>
+  <p id="oSub"></p>
+  <div class="score" id="oScore">0</div>
+  <div class="facts" id="oFacts"></div>
+  <div class="lb" id="lbOver"></div>
+  <button class="big" id="againBtn">Play again</button>
+  <a class="ghost" href="index.html">Back to the arcade</a>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let muted=store.get('fa-muted',false);
+
+/* ---------- sound ---------- */
+let actx=null;
+function tone(f,d=.12,type='sine',v=.12,slide=0,delay=0){
+  if(muted)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+const sfx={
+  fry(){tone(180,.25,'sawtooth',.03,-60);tone(240,.2,'triangle',.05,0,.05)},
+  splat(){tone(420,.08,'triangle',.1,-180)},
+  move(){tone(300,.05,'square',.025)},
+  ok(){[659,784,988].forEach((f,i)=>tone(f,.12,'triangle',.1,0,i*.07))},
+  bad(){tone(240,.22,'square',.06,-90)},
+  leave(){tone(330,.3,'triangle',.07,-160)},
+  bell(){tone(1320,.25,'sine',.08);tone(1760,.3,'sine',.05,0,.05)},
+};
+const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const paintMute=()=>{$('#muteBtn').innerHTML=muted?OFF:ON;$('#muteBtn').setAttribute('aria-pressed',String(!muted))};
+$('#muteBtn').onclick=()=>{muted=!muted;store.set('fa-muted',muted);paintMute();tone(660)};
+paintMute();
+
+/* ---------- menu ---------- */
+const ICING=[
+  {id:'sugar',name:'Powdered',color:'#ffffff',key:'1'},
+  {id:'choc',name:'Chocolate',color:'#5b3320',key:'2'},
+  {id:'blue',name:'Blue glaze',color:'#2f6df0',key:'3'},
+  {id:'vanilla',name:'Vanilla',color:'#fff1cc',key:'4'}];
+const TOPPING=[
+  {id:'sprinkles',name:'Sprinkles',key:'Q'},
+  {id:'gelt',name:'Gelt',key:'W'},
+  {id:'stars',name:'Stars',key:'E'},
+  {id:'none',name:'No topping',key:'R'}];
+const FILLING=[
+  {id:'jelly',name:'Jelly',color:'#d81f3c',key:'A'},
+  {id:'custard',name:'Custard',color:'#f7d36a',key:'S'},
+  {id:'chocfill',name:'Choc cream',color:'#4a2616',key:'D'},
+  {id:'none',name:'No filling',key:'F'}];
+const STATIONS=[null,{field:'icing',opts:ICING},{field:'topping',opts:TOPPING},{field:'filling',opts:FILLING}];
+const nameOf=(list,id)=>list.find(o=>o.id===id)?.name||'';
+
+/* ---------- drawing ---------- */
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const SPRINKLES=[[30,37,20],[41,31,-40],[55,32,60],[67,37,10],[35,46,80],[49,41,-15],[61,46,35],[73,45,-60],[24,46,-30],[45,51,50],[57,53,-70],[69,52,25]];
+const SPR_C=['#3d7bff','#f6c744','#ff6b9a','#7fd0ff'];
+function star(x,y,s){const h=.866*s;return`<path d="M${x} ${y-s}L${x+h} ${y+s/2}L${x-h} ${y+s/2}Z M${x} ${y+s}L${x+h} ${y-s/2}L${x-h} ${y-s/2}Z" fill="#fff" stroke="#1d4fd8" stroke-width="1.3" stroke-linejoin="round"/>`}
+function donutSVG(d){
+  const f=clamp(d.fry??1,0,1);
+  const base=mix('#f4e4c1','#d68f35',f), edge=mix('#e0c798','#94541a',f);
+  let s='<svg viewBox="0 0 100 100" aria-hidden="true">';
+  s+='<ellipse cx="50" cy="90" rx="33" ry="5" fill="#000" opacity=".22"/>';
+  s+=`<ellipse cx="50" cy="58" rx="41" ry="31" fill="${edge}"/><ellipse cx="50" cy="55" rx="39" ry="29" fill="${base}"/>`;
+  s+=`<path d="M12 62Q50 78 88 62Q87 70 81 74Q50 86 19 74Q13 70 12 62Z" fill="#f8e7bd" opacity="${(.8*f).toFixed(2)}"/>`;
+  if(d.icing==='sugar'){
+    s+='<path d="M12 50C12 30 30 24 50 24C70 24 88 30 88 50C82 54 77 49 71 54C65 49 58 55 50 51C42 55 36 49 29 54C23 49 18 54 12 50Z" fill="#fbfbff" opacity=".93"/>';
+    s+='<g fill="#e3d5bd">'+[[28,36],[40,30],[60,31],[72,38],[34,45],[52,40],[66,46],[22,45],[46,47],[78,46],[57,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')+'</g>';
+    s+='<g fill="#fff">'+[[18,60],[30,68],[64,66],[80,58],[48,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')+'</g>';
+  }else if(d.icing){
+    const c=ICING.find(o=>o.id===d.icing).color;
+    s+=`<path d="M13 52C13 32 30 26 50 26C70 26 87 32 87 52C84 58 80 58 78 54C76 62 70 63 68 55C65 60 60 60 58 56C55 64 48 64 46 56C43 60 38 60 36 55C33 62 26 62 24 54C21 58 15 58 13 52Z" fill="${c}"/>`;
+    s+=`<path d="M22 40C26 32 36 29 46 29" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="${d.icing==='vanilla'?.9:.35}"/>`;
+  }
+  if(!d.icing)s+='<ellipse cx="34" cy="38" rx="12" ry="6" fill="#fff" opacity=".22" transform="rotate(-20 34 38)"/>';
+  if(d.topping==='sprinkles')s+=SPRINKLES.map(([x,y,r],i)=>`<rect x="${x-3.5}" y="${y-1.2}" width="7" height="2.4" rx="1.2" fill="${SPR_C[i%4]}" transform="rotate(${r} ${x} ${y})"/>`).join('');
+  if(d.topping==='gelt')s+=[[33,40],[53,33],[67,45]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#f6c744" stroke="#a86d0c" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="#c98a12" stroke-width="1.2"/><path d="M${x-3} ${y-3}l2 -1" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`).join('');
+  if(d.topping==='stars')s+=star(34,41,6.5)+star(55,34,6.5)+star(66,47,6.5);
+  if(d.filling&&d.filling!=='none'){
+    const c=FILLING.find(o=>o.id===d.filling).color, st=d.filling==='custard'?'#c4952a':'rgba(0,0,0,.25)';
+    s+=`<path d="M77 55C89 50 97 58 93 67C91 73 87 72 87 80C87 85 81 85 81 80C81 74 76 71 75 64Z" fill="${c}" stroke="${st}" stroke-width="1.2"/><ellipse cx="86" cy="58" rx="3" ry="2" fill="#fff" opacity=".55"/>`;
+  }
+  return s+'</svg>';
+}
+function optIcon(field,o){
+  if(field==='icing'){
+    if(o.id==='sugar')return'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><g fill="#c9b796"><circle cx="8" cy="9" r="1"/><circle cx="14" cy="7" r="1"/><circle cx="16" cy="13" r="1"/><circle cx="10" cy="15" r="1"/></g></svg>';
+    return`<svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z" fill="${o.color}" stroke="rgba(255,255,255,.5)"/></svg>`;
+  }
+  if(o.id==='none')return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>';
+  if(o.id==='sprinkles')return'<svg viewBox="0 0 24 24">'+[[6,7,30,'#3d7bff'],[14,5,-40,'#f6c744'],[18,13,60,'#ff6b9a'],[9,15,-20,'#7fd0ff'],[14,19,10,'#f6c744']].map(([x,y,r,c])=>`<rect x="${x-3}" y="${y-1.2}" width="6" height="2.4" rx="1.2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')+'</svg>';
+  if(o.id==='gelt')return'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f6c744" stroke="#a86d0c" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#c98a12" stroke-width="1.4"/></svg>';
+  if(o.id==='stars')return'<svg viewBox="0 0 24 24">'+star(12,12.5,9).replace('stroke-width="1.3"','stroke-width="1.6"')+'</svg>';
+  return`<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" fill="${o.color}" stroke="${o.id==='custard'?'#c4952a':'rgba(255,255,255,.5)'}"/></svg>`;
+}
+const SKIN=['#f6d2b8','#e8b48f','#c98b62','#9a6440','#6d4428'];
+const HAIR=['#2b1d14','#5a3a22','#a8692e','#d9b36a','#1c1c24','#8c8c96'];
+const SHIRT=['#e2504c','#4fbf8a','#f6c744','#9b6bff','#ff8a2a','#ffffff','#2fb4d6'];
+const NAMES=['Miriam','Avi','Noa','Eli','Talia','Sam','Rivka','Ben','Dina','Yoni','Leah','Max','Shira','Ari','Maya','Gabe','Hannah','Ezra','Ruthie','Zev'];
+function personSVG(p,mood){
+  let s='<svg viewBox="0 0 80 80" aria-hidden="true">';
+  s+=`<path d="M10 80C12 61 25 55 40 55C55 55 68 61 70 80Z" fill="${p.shirt}"/><path d="M14 70H66" stroke="rgba(0,0,0,.12)" stroke-width="5"/>`;
+  if(p.long)s+=`<path d="M21 30C19 46 21 54 26 58H54C59 54 61 46 59 30Z" fill="${p.hair}"/>`;
+  s+=`<rect x="35" y="46" width="10" height="10" rx="3" fill="${p.skin}"/><circle cx="40" cy="34" r="18" fill="${p.skin}"/>`;
+  s+=`<path d="M22 33C21 17 59 17 58 33C54 24 47 22 40 22C33 22 26 25 22 33Z" fill="${p.hair}"/>`;
+  if(p.hat==='kippah')s+=`<path d="M30 18.5C33 13 47 13 50 18.5Z" fill="${p.hatC}"/><path d="M32 17H48" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
+  if(p.hat==='beanie')s+=`<path d="M21 28C21 9 59 9 59 28Z" fill="${p.hatC}"/><rect x="19.5" y="24" width="41" height="7" rx="3.5" fill="#fff" opacity=".9"/><circle cx="40" cy="9" r="4.5" fill="#fff"/>`;
+  const eyeY=35;
+  s+=`<circle cx="33" cy="${eyeY}" r="2.1" fill="#1a1530"/><circle cx="47" cy="${eyeY}" r="2.1" fill="#1a1530"/>`;
+  if(mood>=2)s+=`<path d="M29 ${mood===3?29:30}L36 ${mood===3?32:31}M51 ${mood===3?29:30}L44 ${mood===3?32:31}" stroke="#1a1530" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(mood===0)s+='<circle cx="29" cy="41" r="3" fill="#ff7a8a" opacity=".45"/><circle cx="51" cy="41" r="3" fill="#ff7a8a" opacity=".45"/>';
+  const m=[ 'M33 42Q40 49 47 42','M34 43.5Q40 46 46 43.5','M34 45H46','M33 47Q40 41 47 47'][mood];
+  s+=`<path d="${m}" stroke="#1a1530" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  return s+'</svg>';
+}
+function menorahSVG(lit){
+  let s='<path d="M22 44Q60 58 98 44" stroke="#f6c744" stroke-width="3" fill="none"/><path d="M60 30V54M50 58H70" stroke="#f6c744" stroke-width="3.5" stroke-linecap="round"/>';
+  const xs=[14,22,30,38,82,90,98,106];
+  const candle=(x,y,on)=>`<rect x="${x-2.5}" y="${y}" width="5" height="14" rx="1" fill="${on?'#e8f0ff':'rgba(232,240,255,.35)'}"/>`+(on?`<circle cx="${x}" cy="${y-5}" r="5" fill="#ffb03a" opacity=".3"/><path d="M${x} ${y-9}c2.5 3 3 4.5 3 5.5a3 3 0 0 1-6 0c0-1 .5-2.5 3-5.5z" fill="#ffb03a"/>`:'');
+  s+=xs.map((x,i)=>`<path d="M${x} 42v6" stroke="#f6c744" stroke-width="2"/>`+candle(x,28,i>=8-lit)).join('');
+  s+=candle(60,14,lit>0);
+  return s;
+}
+const paintMenorahs=lit=>['#hudMenorah','#startMenorah','#nightMenorah'].forEach(id=>$(id).innerHTML=menorahSVG(lit));
+
+/* ---------- build station buttons ---------- */
+for(let st=1;st<=3;st++){
+  const {field,opts}=STATIONS[st];
+  $('#opts'+st).innerHTML=opts.map(o=>`<button class="opt" data-st="${st}" data-id="${o.id}">${optIcon(field,o)}<span>${o.name}</span><kbd>${o.key}</kbd></button>`).join('');
+}
+
+/* ---------- game state ---------- */
+const NIGHTS=8, NIGHT_TIME=80, FRY_TIME=1.3, MOVE_TIME=.55;
+const G={mode:'idle',night:1,total:0,coins:0,time:NIGHT_TIME,t:0,donuts:[],seats:[null,null,null],nextSpawn:0,streak:0,served:0,walkouts:0,mistakes:0,nightServed:0,id:1};
+const goalFor=n=>35+(n-1)*13;
+const seatsFor=n=>n<3?2:3;
+const at=slot=>G.donuts.find(d=>d.slot===slot&&!d.dead);
+const arrived=d=>d&&G.t>=d.arrive;
+
+function makeDonut(){
+  const el=document.createElement('div');el.className='dn';el.style.setProperty('--slot','-0.8');
+  const d={id:G.id++,slot:0,fry:0,icing:null,topping:null,filling:null,done:false,arrive:0,el,lastFry:-1};
+  el.innerHTML=donutSVG(d);$('#lane').append(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.setProperty('--slot','0')));
+  G.donuts.push(d);return d;
+}
+function redraw(d,pop){d.el.innerHTML=donutSVG(d);if(pop){d.el.classList.remove('pop');void d.el.offsetWidth;d.el.classList.add('pop')}}
+function removeDonut(d,cls){d.dead=true;d.el.classList.add(cls);setTimeout(()=>d.el.remove(),400);G.donuts=G.donuts.filter(x=>x!==d)}
+
+function fry(){
+  if(G.mode!=='run'||at(0))return;
+  makeDonut();sfx.fry();$('#vat').classList.add('hot');
+}
+function apply(st,id){
+  if(G.mode!=='run')return;
+  const d=at(st);if(!d||d.done||!arrived(d))return;
+  d[STATIONS[st].field]=id;d.done=true;redraw(d,true);sfx.splat();
+}
+function trash(){
+  const d=at(4);if(G.mode!=='run'||!d||!arrived(d))return;
+  removeDonut(d,'trash');tone(160,.15,'triangle',.06,-60);
+}
+
+/* ---------- customers ---------- */
+function newOrder(n){
+  const noneTop=n<=2?.3:.18;
+  const topping=Math.random()<noneTop?'none':pick(['sprinkles','gelt','stars']);
+  const filling=n===1?'none':Math.random()<(n===2?.35:.15)?'none':pick(['jelly','custard','chocfill']);
+  return{icing:pick(ICING).id,topping,filling};
+}
+function newCustomer(seat){
+  const used=G.seats.filter(Boolean).map(c=>c.name);
+  const name=pick(NAMES.filter(n=>!used.includes(n)));
+  const look={skin:pick(SKIN),hair:pick(HAIR),shirt:pick(SHIRT),long:Math.random()<.45,hat:pick(['none','kippah','beanie','none']),hatC:pick(['#1d4fd8','#ffffff','#e2504c','#4fbf8a','#f6c744'])};
+  const wait=Math.max(22,46-G.night*3);
+  const c={name,look,order:newOrder(G.night),patience:1,rate:1/wait,mood:0,leaving:false,seat};
+  G.seats[seat]=c;paintSeat(seat);sfx.bell();
+}
+function moodOf(p){return p>.66?0:p>.4?1:p>.18?2:3}
+function paintSeat(i){
+  const el=$$('.seat')[i],c=G.seats[i];
+  el.classList.toggle('has',!!c);el.classList.toggle('closed',!c&&i>=seatsFor(G.night));
+  if(!c){el.innerHTML=i>=seatsFor(G.night)?'<div class="empty">Opens on night 3</div>':'<div class="empty">Waiting for a customer…</div>';el.setAttribute('aria-label','Empty seat');return}
+  const o=c.order;
+  el.innerHTML=`<kbd>${'JKL'[i]}</kbd><div class="cust"><div class="who">${personSVG(c.look,c.mood)}<b>${c.name}</b></div>
+    <div class="order">${donutSVG({...o,fry:1})}<ul><li><span>Icing:</span> ${nameOf(ICING,o.icing)}</li><li><span>Top:</span> ${nameOf(TOPPING,o.topping)}</li><li><span>Fill:</span> ${nameOf(FILLING,o.filling)}</li></ul></div></div>
+    <div class="patience"><i></i></div>`;
+  el.setAttribute('aria-label',`${c.name} wants ${nameOf(ICING,o.icing)}, ${nameOf(TOPPING,o.topping)}, ${nameOf(FILLING,o.filling)}`);
+  paintPatience(i);
+}
+function paintPatience(i){
+  const c=G.seats[i];if(!c)return;const bar=$$('.seat')[i].querySelector('.patience i');if(!bar)return;
+  bar.style.width=(c.patience*100).toFixed(1)+'%';bar.style.background=c.patience>.5?'var(--good)':c.patience>.25?'var(--gold)':'var(--bad)';
+}
+function say(i,text,good){const el=document.createElement('div');el.className='say'+(good?' good':'');el.textContent=text;$$('.seat')[i].append(el);setTimeout(()=>el.remove(),1400)}
+function coinPop(i,n){const el=document.createElement('div');el.className='coin';el.textContent='+'+n;$$('.seat')[i].append(el);setTimeout(()=>el.remove(),1200)}
+function customerLeaves(i,happy){
+  const c=G.seats[i];if(!c||c.leaving)return;c.leaving=true;
+  const el=$$('.seat')[i].querySelector('.cust');if(el)el.classList.add('leave');
+  setTimeout(()=>{if(G.seats[i]===c){G.seats[i]=null;paintSeat(i)}},happy?900:500);
+}
+function serve(i){
+  if(G.mode!=='run')return;
+  const c=G.seats[i],d=at(4),seatEl=$$('.seat')[i];
+  if(!c||c.leaving)return;
+  if(!d||!arrived(d)){seatEl.classList.remove('shake');void seatEl.offsetWidth;seatEl.classList.add('shake');say(i,'No donut ready yet');return}
+  const o=c.order, match=d.icing===o.icing&&d.topping===o.topping&&d.filling===o.filling;
+  removeDonut(d,'gone');
+  if(match){
+    G.streak++;G.served++;G.nightServed++;
+    const price=6+(o.topping!=='none'?2:0)+(o.filling!=='none'?3:0);
+    const tip=Math.round(c.patience*5)+Math.min(5,Math.max(0,G.streak-1));
+    const pay=price+tip;G.coins+=pay;
+    c.mood=0;paintSeat(i);coinPop(i,pay);say(i,G.streak>2?`Streak ×${G.streak}!`:pick(['Yum!','Perfect!','Chag sameach!','Just right!']),true);sfx.ok();
+    customerLeaves(i,true);paintHud();
+  }else{
+    G.streak=0;G.mistakes++;c.patience=Math.max(0,c.patience-.3);
+    const wrong=[o.icing!==d.icing&&'icing',o.topping!==d.topping&&'topping',o.filling!==d.filling&&'filling'].filter(Boolean);
+    say(i,`Wrong ${wrong.join(' & ')}!`);sfx.bad();seatEl.classList.remove('shake');void seatEl.offsetWidth;seatEl.classList.add('shake');
+  }
+}
+
+/* ---------- HUD ---------- */
+function paintHud(){
+  $('#night').innerHTML=`${G.night}<span>/${NIGHTS}</span>`;
+  $('#coins').innerHTML=`${G.coins}<span>/${goalFor(G.night)}</span>`;
+  $('#coins').style.color=G.coins>=goalFor(G.night)?'var(--good)':'';
+  $('#timeBar').style.transform=`scaleX(${clamp(G.time/NIGHT_TIME,0,1)})`;
+  $('#timeTxt').textContent=`${Math.ceil(Math.max(0,G.time))}s left`;
+}
+let lastUI='';
+function paintStations(){
+  // station highlight + which buttons are usable; only touch the DOM when something changed
+  const live=[0,1,2,3,4].map(s=>{const d=at(s);
+    if(s===0)return d?(d.fry>=1?'wait':'fry'):'free';
+    if(s===4)return d&&arrived(d)?'ready':'free';
+    return d&&arrived(d)?(d.done?'wait':'live'):'free'});
+  const key=live.join()+G.mode;
+  const anyMoving=G.donuts.some(d=>G.t<d.arrive&&d.slot>0);
+  $('#belt').classList.toggle('moving',anyMoving&&G.mode==='run');
+  if(key===lastUI)return;lastUI=key;
+  const run=G.mode==='run';
+  $$('.station').forEach((el,s)=>el.classList.toggle('live',run&&(live[s]==='live'||live[s]==='ready'||(s===0&&live[0]==='free'))));
+  $('#fryBtn').disabled=!run||live[0]!=='free';
+  $('#hint0').textContent=live[0]==='fry'?'Sizzling…':live[0]==='wait'?'Waiting for room below':'Drop in some dough';
+  for(let s=1;s<=3;s++){
+    $$(`#opts${s} .opt`).forEach(b=>b.disabled=!run||live[s]!=='live');
+    $('#hint'+s).textContent=live[s]==='live'?'Pick one':live[s]==='wait'?'Belt is full below':'';
+  }
+  $('#trashBtn').disabled=!run||live[4]!=='ready';
+  $('#hint4').textContent=live[4]==='ready'?'Tap the matching customer':'';
+  $$('.seat').forEach(el=>el.classList.toggle('can',run&&live[4]==='ready'));
+}
+
+/* ---------- loop ---------- */
+function update(dt){
+  G.t+=dt;G.time-=dt;
+  // fryer
+  const f=at(0);
+  if(f&&f.fry<1){f.fry=Math.min(1,f.fry+dt/FRY_TIME);const q=Math.round(f.fry*10);if(q!==f.lastFry){f.lastFry=q;redraw(f)}
+    if(f.fry>=1){f.done=true;$('#vat').classList.remove('hot');redraw(f,true)}}
+  // belt: move finished donuts down when the next spot is clear (bottom first)
+  for(let s=3;s>=0;s--){
+    const d=at(s);
+    if(d&&d.done&&arrived(d)&&!at(s+1)){d.slot=s+1;d.done=s+1===4;d.arrive=G.t+MOVE_TIME;d.el.style.setProperty('--slot',String(d.slot));sfx.move()}
+  }
+  // customers
+  for(let i=0;i<3;i++){
+    const c=G.seats[i];if(!c||c.leaving)continue;
+    c.patience-=c.rate*dt;
+    const m=moodOf(c.patience);if(m!==c.mood){c.mood=m;const w=$$('.seat')[i].querySelector('.who svg');if(w)w.outerHTML=personSVG(c.look,m)}
+    paintPatience(i);
+    if(c.patience<=0){G.walkouts++;G.streak=0;say(i,'I\'m leaving!');sfx.leave();customerLeaves(i,false)}
+  }
+  G.nextSpawn-=dt;
+  if(G.nextSpawn<=0&&G.time>10){
+    const free=[0,1,2].slice(0,seatsFor(G.night)).filter(i=>!G.seats[i]);
+    if(free.length){newCustomer(pick(free));G.nextSpawn=Math.max(3.5,9.5-G.night*.7)+rnd(-1,1.5)}else G.nextSpawn=1;
+  }
+  if(G.time<=0)endNight();
+  paintHud();
+}
+let last=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(G.mode==='run')update(dt);paintStations();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- flow ---------- */
+const ov=id=>$$('.ov').forEach(o=>o.classList.toggle('on',o.id===id));
+function clearFloor(){
+  G.donuts.forEach(d=>d.el.remove());G.donuts=[];$('#lane').innerHTML='';$('#vat').classList.remove('hot');
+  G.seats=[null,null,null];[0,1,2].forEach(paintSeat);
+}
+function startNight(){
+  clearFloor();
+  Object.assign(G,{mode:'run',coins:0,time:NIGHT_TIME,t:0,nextSpawn:.8,streak:0,nightServed:0});
+  [0,1,2].forEach(paintSeat);paintMenorahs(G.night);paintHud();ov(null);lastUI='';
+  tone(523,.1,'triangle');tone(784,.14,'triangle',.12,0,.08);
+}
+function newGame(){Object.assign(G,{night:1,total:0,served:0,walkouts:0,mistakes:0});startNight()}
+function endNight(){
+  G.mode='between';G.total+=G.coins;
+  const goal=goalFor(G.night), passed=G.coins>=goal;
+  [0,1,2].forEach(i=>customerLeaves(i,true));
+  if(!passed||G.night===NIGHTS){setTimeout(()=>gameOver(passed),700);return}
+  setTimeout(()=>{
+    paintMenorahs(G.night+1);
+    $('#nTitle').textContent=`Night ${G.night} done!`;
+    $('#nCoins').textContent=G.coins;
+    $('#nFacts').innerHTML=`<span>Goal <b>${goal}</b></span><span>Served <b>${G.nightServed}</b></span><span>Total <b>${G.total}</b></span>`;
+    $('#nNext').textContent=`Night ${G.night+1}: goal ${goalFor(G.night+1)} coins.`+(G.night+1===2?' Customers start asking for fillings!':G.night+1===3?' A third seat opens at the counter.':' Customers get a little less patient.');
+    ov('ovNight');$('#nextBtn').focus();[523,659,784].forEach((f,i)=>tone(f,.16,'triangle',.1,0,i*.1));
+  },700);
+}
+$('#nextBtn').onclick=()=>{G.night++;startNight()};
+function gameOver(won){
+  G.mode='over';
+  const bests=store.get('fa-best',{}),prev=bests.sufganiyah||0,nb=G.total>prev;
+  if(nb){bests.sufganiyah=G.total;store.set('fa-best',bests)}
+  paintMenorahs(won?8:G.night-1);
+  $('#oRibbon').innerHTML=nb&&G.total>0?'<span class="ribbon">New personal best!</span>':'';
+  $('#oTitle').textContent=won?'Chag sameach!':'Shop closed';
+  $('#oSub').textContent=won?'All eight candles are lit. The whole town is full of donuts.':`You made ${G.coins} of the ${goalFor(G.night)} coins needed on night ${G.night}.`;
+  $('#oScore').textContent=G.total;
+  $('#oFacts').innerHTML=`<span>Nights <b>${won?8:G.night-1}</b></span><span>Served <b>${G.served}</b></span><span>Walked out <b>${G.walkouts}</b></span>`;
+  ov('ovOver');renderBoard($('#lbOver'),{submit:true});
+  if(won)[523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,'triangle',.11,0,i*.11));else tone(220,.4,'triangle',.09,-60);
+  $('#againBtn').focus();
+}
+function pause(){if(G.mode!=='run')return;G.mode='paused';ov('ovPause');$('#resumeBtn').focus()}
+function resume(){if(G.mode!=='paused')return;G.mode='run';ov(null);last=performance.now()}
+$('#startBtn').onclick=newGame;$('#againBtn').onclick=newGame;$('#restartBtn').onclick=newGame;
+$('#resumeBtn').onclick=resume;$('#pauseBtn').onclick=()=>G.mode==='paused'?resume():pause();
+$('#fryBtn').onclick=fry;$('#trashBtn').onclick=trash;
+$$('.opt').forEach(b=>b.onclick=()=>apply(+b.dataset.st,b.dataset.id));
+$('#seats').innerHTML=[0,1,2].map(i=>`<button class="seat" data-seat="${i}"></button>`).join('');
+$$('.seat').forEach((b,i)=>b.onclick=()=>serve(i));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+const KEYS={};
+[[1,ICING],[2,TOPPING],[3,FILLING]].forEach(([st,list])=>list.forEach(o=>KEYS[o.key.toLowerCase()]=()=>apply(st,o.id)));
+Object.assign(KEYS,{' ':fry,j:()=>serve(0),k:()=>serve(1),l:()=>serve(2),t:trash,backspace:trash});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=e.key.toLowerCase();
+  if(k==='escape'||k==='p'){G.mode==='paused'?resume():pause();return}
+  if(G.mode!=='run'||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(KEYS[k]){e.preventDefault();KEYS[k]()}
+});
+
+/* ---------- leaderboard (backend) ---------- */
+const API='/api/scores?game=sufganiyah';
+const online=location.protocol.startsWith('http');
+async function fetchTop(){const r=await fetch(API+'&limit=10');if(!r.ok)throw new Error(r.status);return(await r.json()).scores}
+function listHTML(scores,meRank){
+  if(!scores.length)return'<p class="msg">No scores yet. Be the first!</p>';
+  return'<ol>'+scores.map((s,i)=>`<li class="${i+1===meRank?'me':''}"><span class="r">${i+1}</span><span class="n"></span><span class="s">${s.score}</span></li>`).join('')+'</ol>';
+}
+function fillNames(root,scores){root.querySelectorAll('li .n').forEach((n,i)=>n.textContent=scores[i].name+(scores[i].night===8?' 🕎':''))}
+async function renderBoard(root,{submit=false}={}){
+  root.innerHTML='<h3>Town leaderboard <small>top 10</small></h3><div class="body"><p class="msg">Loading…</p></div>';
+  const body=root.querySelector('.body');
+  if(!online){body.innerHTML='<p class="msg">The leaderboard needs the game server. Run <b>npm start</b> and open http://localhost:3000.</p>';return}
+  let scores;
+  try{scores=await fetchTop()}catch(e){body.innerHTML='<p class="msg">Leaderboard is offline right now.</p>';return}
+  body.innerHTML=listHTML(scores);fillNames(body,scores);
+  if(!submit||G.total<=0)return;
+  const form=document.createElement('form');form.className='submit';
+  form.innerHTML='<input id="pname" maxlength="16" placeholder="Your name" aria-label="Your name" autocomplete="nickname"><button>Save score</button>';
+  root.append(form);const input=form.querySelector('input');input.value=store.get('sf-name','');
+  form.onsubmit=async e=>{
+    e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;btn.textContent='Saving…';
+    const name=input.value.trim()||'Anonymous';store.set('sf-name',name);
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:'sufganiyah',name,score:G.total,night:Math.max(1,Math.min(8,G.night))})});
+      const j=await r.json();if(!r.ok)throw new Error(j.error||'Could not save');
+      body.innerHTML=listHTML(j.scores,j.rank);fillNames(body,j.scores);
+      form.outerHTML=`<p class="msg" style="margin-top:6px">${j.rank&&j.rank<=10?`Saved! You're #${j.rank} in town.`:j.rank?`Saved! You're #${j.rank}.`:'Saved!'}</p>`;
+    }catch(err){btn.disabled=false;btn.textContent='Try again';const m=root.querySelector('.err')||root.appendChild(Object.assign(document.createElement('p'),{className:'msg err'}));m.textContent=err.message}
+  };
+}
+
+/* ---------- boot ---------- */
+[0,1,2].forEach(paintSeat);paintMenorahs(1);paintHud();renderBoard($('#lbStart'));
+}
+</script>
+</body>
+</html>
